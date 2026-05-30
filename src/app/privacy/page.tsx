@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { DocLayout, DocSection } from "@/components/layout/DocLayout";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How Zeno handles account data, code submissions, AI processing, analytics, and third-party services.",
+  alternates: {
+    canonical: "/privacy",
+  },
+};
+
+export default function PrivacyPage() {
+  return (
+    <DocLayout
+      title="Privacy Policy"
+      subtitle="Clear and transparent information about how your data is handled."
+    >
+      <DocSection title="Core Principles">
+        <p>
+          We collect only what is necessary to run the platform. Your data is
+          never sold or used for advertising.
+        </p>
+      </DocSection>
+
+      <DocSection title="Information Collection">
+        <p>
+          We receive your username, avatar, and email from GitHub or Google. We
+          also store your code submissions and scores.
+        </p>
+      </DocSection>
+
+      <DocSection title="Third-Party Processing">
+        <p>
+          We use Google Gemini for automated review feedback, Vercel for
+          hosting, Neon for the database, and Resend for emails.
+        </p>
+      </DocSection>
+
+      <DocSection title="Data Retention & Rights">
+        <p>
+          We keep your data as long as your account is active. Code submissions
+          become public after 7 days. Contact us to delete your account.
+        </p>
+      </DocSection>
+    </DocLayout>
+  );
+}
