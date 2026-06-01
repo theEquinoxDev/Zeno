@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+    --background: #f5f2ec;
+    --background-dark: #e6ded2;
+    --foreground: #003631;
+    --primary: #156874;
+    --secondary: #c23b3b;
+    --secondary-dark: #e6ded2;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-background-dark: var(--background-dark);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-secondary-dark: var(--secondary-dark);
+
+    --color-slate-50: #fbf8f2;
+    --color-slate-100: #f1ebe1;
+    --color-slate-200: #e1d8cb;
+    --color-slate-300: #6c7a75;
+    --color-slate-400: #55635f;
+    --color-slate-500: #45524f;
+    --color-slate-600: #374441;
+    --color-slate-700: #2b3533;
+    --color-slate-800: #222b29;
+    --color-slate-900: #18201f;
+
+    --color-emerald-400: #2f7f58;
+    --color-emerald-500: #256a4a;
+
+    --font-sans: var(--font-sora);
+    --font-mono: var(--font-ibm-plex-mono);
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--background);
+}
+
+::-moz-selection {
+    background: var(--primary);
+    color: var(--background);
+}
+
+@keyframes scan {
+    0% {
+        transform: translateY(0px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(120px);
+        opacity: 0;
+    }
+}
