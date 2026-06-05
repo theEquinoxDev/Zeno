@@ -11,6 +11,7 @@ const primaryLinks: FooterLink[] = [
   { label: "GitHub ->", href: "https://github.com" },
   { label: "X ->", href: "https://x.com" },
   { label: "Linkedin ->", href: "https://linkedin.com/in/adiiiii7667" },
+  {label: "Medium ->", href: "https://medium.com/@EquinoxDev"},
 ];
 
 const secondaryLinks: FooterLink[] = [
