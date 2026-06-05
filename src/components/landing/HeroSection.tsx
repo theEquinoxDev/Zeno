@@ -91,7 +91,7 @@ export function HeroSection({ initialTotalPeople }: HeroSectionProps) {
         </section>
 
         <section className="flex min-h-0 items-center justify-center lg:justify-end lg:pl-10">
-          <div className="w-full max-w-[720px]">
+          <div className="w-full max-w-180">
             <HeroSimulationPane />
           </div>
         </section>

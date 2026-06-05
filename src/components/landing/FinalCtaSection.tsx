@@ -30,7 +30,7 @@ export function FinalCtaSection() {
       </div>
 
       <div className="max-w-6xl mx-auto mt-20 border-t border-foreground/10 pt-10">
-        <div className="relative overflow-hidden rounded-none bg-slate-100/50 p-6 md:p-8 border border-foreground/[0.04]">
+        <div className="relative overflow-hidden rounded-none bg-slate-100/50 p-6 md:p-8 border border-foreground/4">
           <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -left-10 -top-10 w-40 h-40 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
 

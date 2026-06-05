@@ -63,7 +63,7 @@ export function HeroSimulationPane() {
         </span>
       </div>
 
-      <div className="font-mono text-xs sm:text-sm leading-6 sm:leading-7 text-slate-300 relative overflow-hidden break-words">
+      <div className="font-mono text-xs sm:text-sm leading-6 sm:leading-7 text-slate-300 relative overflow-hidden wrap-break-word">
         {phase === "scanning" && (
           <div
             className="absolute inset-0 h-6 animate-[scan_1.5s_ease-in-out_infinite]"
