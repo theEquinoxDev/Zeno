@@ -58,17 +58,17 @@ export function FeedbackSection() {
   };
 
   return (
-    <section className="relative z-20 px-[clamp(28px,6vw,56px)] py-16 border-t border-slate-900/50">
+    <section className="relative z-20 px-[clamp(28px,6vw,56px)] py-16 border-t border-foreground/10">
       <div className="max-w-3xl mx-auto">
         <div className="space-y-4">
           <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-emerald-500">
             <span className="h-1.5 w-1.5 bg-emerald-500" />
-            thoughts?
+            Early feedback
           </div>
           <div className="h-px w-10 bg-slate-800" />
           <p className="text-base text-slate-500 leading-relaxed">
-            Still building this and trying to understand if the idea resonates.
-            Criticism, confusion, or reactions are welcome.
+            This is still being built. If something resonates — or doesn&apos;t —
+            I want to know before it ships.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export function FeedbackSection() {
               setMessage(event.target.value);
               if (errorMessage) setErrorMessage(null);
             }}
-            placeholder="drop a thought if you want."
+            placeholder="Good, bad, or confused - all useful."
             rows={4}
             className="w-full resize-none rounded-none border border-foreground/15 bg-foreground/5 px-3 py-3 text-sm text-foreground outline-none placeholder:text-slate-500 focus:border-primary/40"
             disabled={status === "submitting"}
@@ -108,7 +108,7 @@ export function FeedbackSection() {
             >
               <span className="absolute inset-0 bg-primary/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               <span className="relative z-10 whitespace-nowrap transition-colors duration-300 group-hover:text-background">
-                {status === "submitting" ? "sending..." : "share thought"}
+                {status === "submitting" ? "Sending..." : "Send feedback"}
               </span>
             </button>
           </div>
