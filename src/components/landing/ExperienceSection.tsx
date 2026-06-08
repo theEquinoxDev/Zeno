@@ -23,7 +23,7 @@ function CardLabel({ position, children }: CardLabelProps) {
 
 export function ExperienceSection() {
   return (
-    <section className="relative z-20 px-[clamp(28px,6vw,56px)] py-32 border-t border-slate-900/50">
+    <section className="relative z-20 px-[clamp(28px,6vw,56px)] py-32 border-t border-foreground/10">
       <div className="max-w-6xl mx-auto space-y-24 md:pl-6">
         <div className="max-w-2xl space-y-4">
           <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-emerald-500">
