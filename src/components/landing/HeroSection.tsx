@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Crosshair } from "lucide-react";
+import Image from "next/image";
 import { HeroSimulationPane } from "./HeroSimulationPane";
 import { WaitlistForm, type WaitlistStatus } from "./WaitlistForm";
 
@@ -29,11 +29,20 @@ export function HeroSection({ initialTotalPeople }: HeroSectionProps) {
 
       <main className="relative z-20 grid lg:h-full grid-cols-1 gap-0 px-[clamp(20px,5vw,56px)] pt-[clamp(20px,5vw,48px)] pb-12 lg:pb-[clamp(20px,5vw,48px)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <section className="flex min-h-0 flex-col justify-center pr-0 pb-8 lg:pb-0 lg:pr-14 lg:pt-6">
-          <header className="mb-6 flex items-center gap-3 md:mb-10">
-            <div className="flex h-8 w-8 items-center justify-center bg-primary text-background shadow-[0_0_20px_rgba(21,104,116,0.25)]">
-              <Crosshair className="h-4 w-4" />
+          <header className="mb-6 flex items-center gap-2.5 md:mb-10 select-none">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-sm">
+              <Image
+                src="/logo.png"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="h-full w-full object-cover pointer-events-none draggable-none"
+                priority
+                draggable={false}
+              />
             </div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-foreground">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-foreground pointer-events-none">
               Zeno
             </span>
           </header>
