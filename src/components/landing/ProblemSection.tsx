@@ -3,7 +3,7 @@ import { SurfaceCard } from "@/components/ui/SurfaceCard";
 
 export function ProblemSection() {
   return (
-    <section className="relative z-20 flex min-h-[60svh] items-center px-[clamp(28px,6vw,56px)] py-32 border-t border-slate-900/50">
+    <section className="relative z-20 flex min-h-[60svh] items-center px-[clamp(28px,6vw,56px)] py-32 border-t border-foreground/10">
       <div className="w-full max-w-6xl mx-auto grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 items-center">
         <div className="space-y-8 lg:pr-16 lg:-translate-y-4">
           <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-emerald-500">
