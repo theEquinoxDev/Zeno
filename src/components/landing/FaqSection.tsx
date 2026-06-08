@@ -1,70 +1,86 @@
-"use client";
 
-import { useState } from "react";
-import { ChevronRight } from "lucide-react";
 
-const faqs = [
+const faqsTop = [
   {
-    q: "Why wouldn't I just contribute to open source directly?",
-    a: "You should. Open source is amazing. But jumping into a 100k-line repo as your first step out of tutorial hell can be paralyzing. We provide real-world issues in realistic codebases, but with safety nets—like targeted environments and feedback—so you can build the muscle memory first.",
+    n: "01",
+    q: "Why not just contribute to open source directly?",
+    a: "You should — eventually. Jumping cold into a 100k-line codebase is how most people quit. Zeno builds the reps first.",
   },
   {
+    n: "02",
     q: "Will the codebases actually feel realistic?",
-    a: "Yes. No more 'todo apps' or 'counters'. You'll step into messy, fragmented systems with weird architectural choices, hidden context, and legacy code. Just like a real job.",
-  },
-  {
-    q: "Is this beginner friendly?",
-    a: "Not really. If you're still learning basic syntax or how a framework works, stick to tutorials. This is for the gap between 'I know how to build a project from scratch' and 'I know how to navigate someone else's codebase'.",
-  },
-  {
-    q: "What kind of feedback do I get?",
-    a: "When you submit a fix, you get reviewed as if you're opening a PR at a real company. You'll get feedback on edge cases you missed, performance implications, and architectural decisions. It's not just 'does it pass the tests'.",
-  },
-  {
-    q: "Will I need to set up projects locally?",
-    a: "Not initially. You can read, debug, and fix issues directly in the browser environment, allowing you to focus purely on the code and context rather than debugging local environments.",
+    a: "Real fragmented systems. Weird architecture. Hidden context. No toy apps, no counters.",
   },
 ];
 
-export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+const faqsBottom = [
+  {
+    n: "03",
+    q: "Is this for beginners?",
+    a: "No. Post-tutorial, for developers who can build but can't yet navigate.",
+  },
+  {
+    n: "04",
+    q: "What kind of feedback do I get?",
+    a: "PR-style review — edge cases, architecture, implications. Not just pass/fail.",
+  },
+  {
+    n: "05",
+    q: "Do I need to set up anything locally?",
+    a: "No. Read, debug, and fix directly in the browser.",
+  },
+];
 
+function FaqCard({ n, q, a }: { n: string; q: string; a: string }) {
   return (
-    <section className="relative z-20 px-[clamp(28px,6vw,56px)] py-32 border-t border-slate-900/50">
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-16">
-        <div className="md:w-1/3 md:pt-8">
-          <div className="flex items-center gap-3 font-mono text-xs text-primary/80 uppercase tracking-widest md:sticky md:top-32">
-            <span className="h-1.5 w-1.5 bg-emerald-500" />[ Frequent Queries ]
-          </div>
+    <div className="group flex flex-col gap-3 py-6 border-t border-foreground/10">
+      <span className="font-mono text-[10px] tracking-[0.28em] text-primary/40 uppercase">
+        {n}
+      </span>
+      <p className="text-sm md:text-base font-medium text-foreground leading-snug">
+        {q}
+      </p>
+      <p className="text-sm text-slate-500 leading-relaxed max-w-sm">{a}</p>
+    </div>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <section className="relative z-20 border-t border-foreground/10">
+      {/* Section header */}
+      <div className="px-[clamp(28px,6vw,56px)] pt-24 pb-16 max-w-6xl mx-auto">
+        <div className="flex items-center gap-3 font-mono text-[10px] text-primary/60 uppercase tracking-[0.28em]">
+          <span className="h-1.5 w-1.5 bg-emerald-500 shrink-0" />
+          Common questions
         </div>
+      </div>
 
-        <div className="md:w-2/3 flex flex-col gap-2 md:pl-6">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="group">
-              <button
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full text-left py-4 flex items-start gap-4 hover:bg-foreground/5 px-4 -mx-4 rounded-none transition-colors"
-              >
-                <ChevronRight
-                  className={`w-4 h-4 mt-1 shrink-0 text-slate-600 transition-transform ${openIndex === idx ? "rotate-90 text-primary" : ""}`}
-                />
-                <div className="flex flex-col gap-3">
-                  <span
-                    className={`font-medium text-base md:text-lg transition-colors ${openIndex === idx ? "text-primary" : "text-slate-400"}`}
-                  >
-                    {faq.q}
-                  </span>
+      {/* Top row — 2 FAQs */}
+      <div className="px-[clamp(28px,6vw,56px)] max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16">
+          {faqsTop.map((faq) => (
+            <FaqCard key={faq.n} {...faq} />
+          ))}
+        </div>
+      </div>
 
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ${openIndex === idx ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
-                  >
-                    <p className="text-slate-500 leading-relaxed text-sm md:text-base font-mono bg-foreground/5 p-4 border border-foreground/10">
-                      {faq.a}
-                    </p>
-                  </div>
-                </div>
-              </button>
-            </div>
+      {/* Separator */}
+      <div className="px-[clamp(28px,6vw,56px)] my-4 max-w-6xl mx-auto">
+        <div className="flex items-center gap-6">
+          <div className="flex-1 h-px bg-foreground/10" />
+          <span className="font-mono text-[10px] tracking-[0.32em] text-foreground/20 uppercase select-none">
+            01 — 05
+          </span>
+          <div className="flex-1 h-px bg-foreground/10" />
+        </div>
+      </div>
+
+      {/* Bottom row — 3 FAQs */}
+      <div className="px-[clamp(28px,6vw,56px)] pb-24 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-16">
+          {faqsBottom.map((faq) => (
+            <FaqCard key={faq.n} {...faq} />
           ))}
         </div>
       </div>
