@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Sora } from "next/font/google";
+import { IBM_Plex_Mono, Exo_2 } from "next/font/google";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const exo2 = Exo_2({
+  variable: "--font-exo2",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -65,8 +65,9 @@ export const metadata: Metadata = {
     images: ["/image.png"],
   },
   icons: {
-    icon: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
   },
   manifest: "/manifest.webmanifest",
 };
@@ -106,7 +107,7 @@ const structuredData = {
       "@id": absoluteUrl("/#organization"),
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: absoluteUrl("/logo.jpeg"),
+      logo: absoluteUrl("/logo.png"),
     },
   ],
 };
@@ -119,7 +120,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${exo2.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script
