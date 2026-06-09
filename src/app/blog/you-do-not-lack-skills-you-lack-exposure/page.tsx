@@ -44,7 +44,7 @@ const structuredData = {
     name: siteConfig.name,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/logo.jpeg"),
+      url: absoluteUrl("/logo.png"),
     },
   },
   mainEntityOfPage: articleUrl,
