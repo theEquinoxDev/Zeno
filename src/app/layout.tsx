@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Exo_2 } from "next/font/google";
+import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next";
+import { PostHogProvider } from "@/components/providers/PostHogProvider";
+import { PostHogPageView } from "@/components/providers/PostHogPageView";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 import "./globals.css";
 
@@ -122,13 +126,19 @@ export default function RootLayout({
       lang="en"
       className={`${exo2.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        {children}
-      </body>
+      <PostHogProvider>
+        <body className="min-h-full flex flex-col">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          />
+          <Suspense fallback={null}>
+            <PostHogPageView />
+          </Suspense>
+          {children}
+          <Analytics />
+        </body>
+      </PostHogProvider>
     </html>
   );
 }
