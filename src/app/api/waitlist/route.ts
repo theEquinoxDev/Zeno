@@ -17,7 +17,7 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>You're on the list</title>
+  <title>You're on the Zeno waitlist</title>
 </head>
 <body style="margin:0;padding:0;background:#f5f2ec;font-family:Arial,Helvetica,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f2ec;padding:40px 20px;">
@@ -26,13 +26,13 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
         <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
 
           <tr>
-            <td style="padding-bottom:32px;">
+            <td style="padding-bottom:28px;">
               <table cellpadding="0" cellspacing="0">
                 <tr>
-                  <td style="width:28px;height:28px;background:#156874;text-align:center;vertical-align:middle;">
-                    <span style="color:#f5f2ec;font-size:14px;font-weight:700;">+</span>
+                  <td style="vertical-align:middle;">
+                    <img src="https://tryzeno.tech/logo.png" alt="Zeno" width="32" height="32" style="display:block;border:0;outline:none;" />
                   </td>
-                  <td style="padding-left:10px;">
+                  <td style="padding-left:10px;vertical-align:middle;">
                     <span style="font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:#003631;">Zeno</span>
                   </td>
                 </tr>
@@ -43,34 +43,32 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
           <tr>
             <td style="background:#ffffff;border:1px solid rgba(0,54,49,0.12);padding:36px 36px 32px;">
 
-              <!-- Top accent line -->
-              <div style="width:32px;height:2px;background:#156874;margin-bottom:24px;"></div>
+              <div style="width:28px;height:2px;background:#156874;margin-bottom:24px;"></div>
 
-              <p style="margin:0 0 6px;font-family:monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,54,49,0.6);">POSITION #${position}</p>
+              <p style="margin:0 0 6px;font-family:monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,54,49,0.5);">Position #${position}</p>
 
-              <h1 style="margin:0 0 20px;font-size:24px;font-weight:700;color:#003631;line-height:1.25;">You're on the list.</h1>
+              <h1 style="margin:0 0 20px;font-size:22px;font-weight:700;color:#003631;line-height:1.3;">You're on the waitlist.</h1>
 
-              <p style="margin:0 0 16px;font-size:15px;color:#45524f;line-height:1.65;">
-                Thanks for signing up. Zeno is a place to practice working inside
-                real, messy codebases before you are expected to do it on the job.
+              <p style="margin:0 0 14px;font-size:15px;color:#45524f;line-height:1.7;">
+                Thanks for signing up. Zeno is a place to practice navigating real, messy codebases before you're expected to do it at work.
               </p>
 
-              <p style="margin:0 0 28px;font-size:15px;color:#45524f;line-height:1.65;">
-                I will email you when your spot opens up.
+              <p style="margin:0 0 28px;font-size:15px;color:#45524f;line-height:1.7;">
+                I'll email you directly when your spot opens up. No newsletters, no drip campaigns.
               </p>
 
               <div style="height:1px;background:rgba(0,54,49,0.08);margin-bottom:24px;"></div>
 
-              <p style="margin:0 0 6px;font-family:monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,54,49,0.6);">WHAT TO EXPECT</p>
+              <p style="margin:0 0 12px;font-family:monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,54,49,0.5);">What to expect</p>
 
-              <table cellpadding="0" cellspacing="0" width="100%" style="margin-top:12px;">
+              <table cellpadding="0" cellspacing="0" width="100%">
                 <tr>
-                  <td style="padding:8px 0;border-bottom:1px solid rgba(0,54,49,0.08);">
+                  <td style="padding:8px 0;border-bottom:1px solid rgba(0,54,49,0.07);">
                     <span style="font-size:13px;color:#55635f;">Real codebases, not toy projects</span>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 0;border-bottom:1px solid rgba(0,54,49,0.08);">
+                  <td style="padding:8px 0;border-bottom:1px solid rgba(0,54,49,0.07);">
                     <span style="font-size:13px;color:#55635f;">Real bugs to trace and fix</span>
                   </td>
                 </tr>
@@ -85,9 +83,12 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
           </tr>
 
           <tr>
-            <td style="padding-top:24px;">
-              <p style="margin:0;font-size:12px;color:rgba(0,54,49,0.45);line-height:1.6;">
-                You signed up at Zeno.dev. If this wasn't you, you can ignore this.
+            <td style="padding-top:20px;">
+              <p style="margin:0 0 6px;font-size:12px;color:rgba(0,54,49,0.4);line-height:1.6;">
+                You're receiving this because you signed up at <a href="https://tryzeno.tech" style="color:rgba(0,54,49,0.5);text-decoration:none;">tryzeno.tech</a>. If this wasn't you, you can safely ignore this email.
+              </p>
+              <p style="margin:0;font-size:11px;color:rgba(0,54,49,0.3);line-height:1.6;">
+                Zeno &bull; India &bull; hello@tryzeno.tech
               </p>
             </td>
           </tr>
@@ -100,27 +101,32 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
 </html>
 `;
 
-  const text = `Hey,
+  const text = `You're on the Zeno waitlist — position #${position}.
 
-You're on the Zeno waitlist at position #${position}.
+Thanks for signing up. Zeno is a place to practice navigating real, messy codebases before you're expected to do it at work.
 
-Thanks for signing up. Zeno is a place to practice working inside real, messy
-codebases before you are expected to do it on the job.
+I'll email you directly when your spot opens up. No newsletters, no drip campaigns.
 
-I will email you when your spot opens up.
+What to expect:
+- Real codebases, not toy projects
+- Real bugs to trace and fix
+- Feedback on how you approached the work
 
-— Zeno
-
-(You signed up at Zeno.dev. If this wasn't you, ignore this.)`;
+---
+You're receiving this because you signed up at tryzeno.tech. If this wasn't you, ignore this email.
+Zeno | India | hello@tryzeno.tech`;
 
   await resend.emails.send({
     from: resendFromEmail,
+    replyTo: "hello@tryzeno.tech",
     to,
-    subject: `You're on the list — Zeno`,
+    subject: `Waitlist confirmed — Zeno (#${position})`,
     html,
     text,
   });
 }
+
+
 
 export async function GET() {
   try {
