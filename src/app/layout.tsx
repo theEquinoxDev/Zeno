@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/image.png",
+        url: "/image.png?v=2",
         width: 1200,
         height: 630,
         alt: "Zeno — Practice real codebase work",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/image.png"],
+    images: ["/image.png?v=2"],
   },
   icons: {
     icon: "/logo.png",
