@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Zeno",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://zeno.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://tryzeno.tech",
   title: "Zeno — Practice Real Codebase Work",
   description:
     "Practice navigating unfamiliar codebases, tracing realistic bugs, and getting review-style feedback in a browser-based engineering simulation.",
