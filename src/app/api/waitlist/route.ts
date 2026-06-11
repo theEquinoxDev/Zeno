@@ -168,7 +168,7 @@ export async function POST(request: Request) {
     const result = await joinWaitlist(parsed.data);
 
     if (result.created) {
-      sendWaitlistConfirmationEmail(
+      await sendWaitlistConfirmationEmail(
         result.entry.email,
         result.entry.position,
       ).catch((error) => {
