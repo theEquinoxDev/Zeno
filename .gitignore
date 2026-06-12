@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+
+# Generated files — can be regenerated locally, do not commit
+/prisma/parsed_data.json

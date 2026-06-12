@@ -8,9 +8,11 @@ datasource db {
 }
 
 enum UserLevel {
+  BEGINNER
   JUNIOR
   MID
   SENIOR
+  EXPERT
 }
 
 enum IssueStatus {
@@ -35,9 +37,11 @@ enum SubmissionStatus {
 }
 
 enum DifficultyLevel {
+  BEGINNER
   JUNIOR
   MID
   SENIOR
+  EXPERT
 }
 
 enum BugType {
@@ -81,7 +85,7 @@ model User {
   displayName           String?
   bio                   String?
   selectedStack         StackType?
-  currentLevel          UserLevel @default(JUNIOR)
+  currentLevel          UserLevel @default(BEGINNER)
   averageScore          Float     @default(0)
   totalSubmissions      Int       @default(0)
   completedIssues       Int       @default(0)
