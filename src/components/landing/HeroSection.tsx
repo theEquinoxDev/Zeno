@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { HeroSimulationPane } from "./HeroSimulationPane";
 import { WaitlistForm, type WaitlistStatus } from "./WaitlistForm";
 
@@ -22,9 +23,17 @@ export function HeroSection({ initialTotalPeople }: HeroSectionProps) {
         <div className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-primary/50" />
       </div>
 
-      <div className="absolute top-[clamp(20px,4vw,44px)] right-[clamp(20px,4vw,44px)] z-40 pointer-events-none text-right font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-        <div className="text-foreground/40">Waitlist</div>
-        <div>{totalPeopleLabel(totalPeople)}</div>
+      <div className="absolute top-[clamp(20px,4vw,44px)] right-[clamp(20px,4vw,44px)] z-40 flex items-center gap-5">
+        <Link
+          href="/login"
+          className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50 hover:text-primary transition-colors"
+        >
+          Sign in
+        </Link>
+        <div className="pointer-events-none text-right font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
+          <div className="text-foreground/40">Waitlist</div>
+          <div>{totalPeopleLabel(totalPeople)}</div>
+        </div>
       </div>
 
       <main className="relative z-20 grid lg:h-full grid-cols-1 gap-0 px-[clamp(20px,5vw,56px)] pt-[clamp(20px,5vw,48px)] pb-12 lg:pb-[clamp(20px,5vw,48px)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
