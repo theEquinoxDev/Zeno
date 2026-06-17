@@ -5,7 +5,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getFirstIssueForStack } from "@/lib/services/onboarding.service";
-import type { StackType } from "@/generated/prisma";
+import type { StackType } from "@/generated/prisma/enums";
 import { ACTIVE_STACKS } from "@/lib/constants/stacks";
 
 export async function acceptAssignment(stackKey: string) {
@@ -41,5 +41,5 @@ export async function acceptAssignment(stackKey: string) {
     },
   });
 
-  redirect(`/editor/${assignment.id}`);
+  redirect(`/issues/${assignment.id}/editor`);
 }

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { StackType } from "@/generated/prisma";
+import type { StackType } from "@/generated/prisma/enums";
 
 export async function getFirstIssueForStack(stackType: StackType) {
   return prisma.issue.findFirst({

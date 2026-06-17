@@ -29,7 +29,7 @@ export function FooterSection() {
     <footer className="relative z-20 border-t border-foreground/10 bg-background px-[clamp(28px,6vw,56px)] py-20 md:py-28">
       <div className="max-w-6xl mx-auto grid grid-cols-1 gap-14 md:grid-cols-[1fr_1fr_1fr] md:gap-8 md:items-start">
 
-        {/* Left — Brand */}
+
         <div className="flex flex-col gap-6">
           <Link
             href="/"

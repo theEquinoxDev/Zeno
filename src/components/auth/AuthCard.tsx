@@ -2,6 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
+import Link from "next/link";
 import { FaGithub, FaGoogle } from "react-icons/fa";
 
 type Provider = "github" | "google";
@@ -55,13 +56,13 @@ export function AuthCard() {
 
       <p className="mt-5 text-[10px] text-foreground/30 leading-relaxed">
         By signing in, you agree to our{" "}
-        <a href="/terms" className="underline underline-offset-2 hover:text-foreground/55 transition-colors">
+        <Link href="/terms" className="underline underline-offset-2 hover:text-foreground/55 transition-colors">
           Terms
-        </a>{" "}
+        </Link>{" "}
         and{" "}
-        <a href="/privacy" className="underline underline-offset-2 hover:text-foreground/55 transition-colors">
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground/55 transition-colors">
           Privacy Policy
-        </a>
+        </Link>
         .
       </p>
     </div>
