@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { ProblemSection } from "@/components/landing/ProblemSection";
+import { TraceSection } from "@/components/landing/TraceSection";
 import { ExperienceSection } from "@/components/landing/ExperienceSection";
+import { PricingSection } from "@/components/landing/PricingSection";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
 import { FeedbackSection } from "@/components/landing/FeedbackSection";
@@ -26,7 +28,9 @@ export default async function Home() {
     <div className="bg-background min-h-screen text-foreground font-sans selection:bg-primary selection:text-background">
       <HeroSection initialTotalPeople={total} />
       <ProblemSection />
+      <TraceSection />
       <ExperienceSection />
+      <PricingSection />
       <FaqSection />
       <FinalCtaSection />
       <FeedbackSection />

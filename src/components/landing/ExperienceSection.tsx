@@ -103,7 +103,7 @@ export function ExperienceSection() {
                 <div className="pl-4">await db.orders.save(order);</div>
                 <div className="pl-4 relative">
                   <div className="absolute -inset-x-2 -inset-y-0.5 bg-secondary/10 border-l border-secondary" />
-                  <span className="relative">
+                  <span className="relative break-all sm:break-normal">
                     await emailService.sendConfirmation(order.id);
                   </span>
                 </div>

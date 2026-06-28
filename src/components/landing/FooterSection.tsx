@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Logo } from "@/components/layout/Logo";
 
 type FooterLink = {
   label: string;
@@ -27,29 +28,11 @@ export function FooterSection() {
 
   return (
     <footer className="relative z-20 border-t border-foreground/10 bg-background px-[clamp(28px,6vw,56px)] py-20 md:py-28">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 gap-14 md:grid-cols-[1fr_1fr_1fr] md:gap-8 md:items-start">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 gap-y-14 gap-x-8 md:grid-cols-[1fr_1fr_1fr] md:gap-8 md:items-start">
 
 
-        <div className="flex flex-col gap-6">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 select-none w-fit"
-          >
-            <div className="flex h-8 w-8 shrink-0 overflow-hidden rounded-sm">
-              <Image
-                src="/logo.png"
-                alt=""
-                aria-hidden="true"
-                width={32}
-                height={32}
-                className="h-full w-full object-cover pointer-events-none"
-                draggable={false}
-              />
-            </div>
-            <span className="font-mono text-[11px] font-bold tracking-[0.28em] uppercase text-foreground pointer-events-none">
-              Zeno
-            </span>
-          </Link>
+        <div className="flex flex-col gap-6 col-span-2 md:col-span-1">
+          <Logo />
 
           <p className="text-sm leading-relaxed text-slate-500 max-w-[260px]">
             Tutorials teach you to build. Real work demands you navigate systems
@@ -62,7 +45,7 @@ export function FooterSection() {
         </div>
 
         {/* Middle — Elsewhere */}
-        <div className="flex flex-col gap-5 md:pl-6 md:border-l border-foreground/10">
+        <div className="flex flex-col gap-5 md:pl-6 md:border-l border-foreground/10 col-span-1">
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/60">
             Elsewhere
           </p>
@@ -92,7 +75,7 @@ export function FooterSection() {
         </div>
 
         {/* Right — Legal + PrepArchive */}
-        <div className="flex flex-col gap-8 md:pl-6 md:border-l border-foreground/10">
+        <div className="flex flex-col gap-8 md:pl-6 md:border-l border-foreground/10 col-span-1">
           <div className="flex flex-col gap-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/60">
               Legal

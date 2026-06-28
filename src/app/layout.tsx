@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/image.png?v=2",
         width: 1200,
         height: 630,
-        alt: "Zeno — Practice real codebase work",
+        alt: "Zeno — Simulate real codebase work",
       },
     ],
   },
@@ -74,8 +74,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2ec",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f2ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+  colorScheme: "dark light",
 };
 
 const structuredData = {
@@ -113,6 +116,8 @@ const structuredData = {
   ],
 };
 
+const themeScript = `(function(){const t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -123,6 +128,9 @@ export default function RootLayout({
       lang="en"
       className={`${exo2.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
           <script
             type="application/ld+json"

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { PageHeader } from "./PageHeader";
+import { ThemeToggle } from "./ThemeToggle";
 
 type DocLayoutProps = {
   title: string;
@@ -28,7 +29,6 @@ export function DocLayout({ title, subtitle, children }: DocLayoutProps) {
         <div className="space-y-10">{children}</div>
       </div>
 
-      {/* Cross-page navigation footer */}
       <div className="border-t border-foreground/10 px-[clamp(28px,6vw,56px)] py-8">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -45,12 +45,15 @@ export function DocLayout({ title, subtitle, children }: DocLayoutProps) {
               </Link>
             ))}
           </div>
-          <Link
-            href="/"
-            className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/50 hover:text-primary transition-colors shrink-0"
-          >
-            ← Back to Zeno
-          </Link>
+          <div className="flex items-center gap-4 shrink-0">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/50 hover:text-primary transition-colors shrink-0"
+            >
+              ← Back to Zeno
+            </Link>
+          </div>
         </div>
       </div>
     </div>

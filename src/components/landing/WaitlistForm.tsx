@@ -99,7 +99,7 @@ export function WaitlistForm({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center rounded-none border border-foreground/15 bg-foreground/5 px-3 py-2.5 transition-all duration-200 focus-within:border-primary/40">
+          <div className="flex items-center rounded-none border border-foreground/15 bg-background-dark px-3 py-2.5 transition-all duration-200 focus-within:border-primary/40">
             <input
               type="text"
               inputMode="email"
@@ -119,7 +119,7 @@ export function WaitlistForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="group relative flex w-full items-center justify-center overflow-hidden rounded-none border border-foreground/15 bg-transparent px-4 py-2.5 text-sm font-semibold text-slate-400 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed sm:w-auto sm:shrink-0"
+          className="group relative flex w-full items-center justify-center overflow-hidden rounded-none border border-foreground/15 bg-background px-4 py-2.5 text-sm font-semibold text-slate-400 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed sm:w-auto sm:shrink-0"
         >
           <span className="absolute inset-0 bg-primary/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="relative z-10 whitespace-nowrap transition-colors duration-300 group-hover:text-background">
