@@ -1,45 +1,82 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Logo } from "@/components/layout/Logo";
+
+export const metadata: Metadata = {
+  title: "Login",
+  description: "Sign in to Zeno to simulate real codebase work and track your progress.",
+};
 
 import { AuthCard } from "@/components/auth/AuthCard";
 import { PastTimeline } from "@/components/auth/PastTimeline";
 import { FutureTimeline } from "@/components/auth/FutureTimeline";
 
-function Logo() {
-  return (
-    <Link href="/" className="inline-flex items-center gap-2.5 select-none">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-sm">
-        <Image
-          src="/logo.png"
-          alt=""
-          aria-hidden
-          width={32}
-          height={32}
-          className="h-full w-full object-cover pointer-events-none"
-          draggable={false}
-        />
-      </div>
-      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-foreground pointer-events-none">
-        Zeno
-      </span>
-    </Link>
-  );
-}
+
 
 function SplitBackground() {
   return (
     <div className="absolute inset-0 flex pointer-events-none">
       <div className="w-1/2 bg-background" />
-      <div className="w-1/2 bg-primary" />
+      <div className="w-1/2 bg-[#061f21]" />
     </div>
   );
 }
 
 function DividerLine() {
   return (
-    <div className="absolute left-0 right-0 pointer-events-none" style={{ top: "50%" }}>
-      <div className="h-px w-1/2 bg-foreground/10 inline-block" />
-      <div className="h-px w-1/2 bg-white/10 inline-block" />
+    <div className="absolute left-0 right-0 pointer-events-none z-0" style={{ top: "50%", transform: "translateY(-50%)" }}>
+      <svg className="w-full h-4 overflow-visible">
+        <line
+          x1="0"
+          y1="8"
+          x2="50%"
+          y2="8"
+          stroke="var(--color-slate-800)"
+          strokeWidth="1.5"
+        />
+        <line
+          x1="50%"
+          y1="8"
+          x2="100%"
+          y2="8"
+          stroke="rgba(255,255,255,0.15)"
+          strokeWidth="1.5"
+        />
+        <line
+          x1="0"
+          y1="8"
+          x2="50%"
+          y2="8"
+          stroke="var(--color-slate-500)"
+          strokeWidth="1.5"
+          strokeDasharray="6,4"
+          opacity="0.6"
+        >
+          <animate
+            attributeName="stroke-dashoffset"
+            values="20;0"
+            dur="2.5s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <line
+          x1="50%"
+          y1="8"
+          x2="100%"
+          y2="8"
+          stroke="#5ca3a6"
+          strokeWidth="1.5"
+          strokeDasharray="6,4"
+          opacity="0.95"
+        >
+          <animate
+            attributeName="stroke-dashoffset"
+            values="20;0"
+            dur="1.8s"
+            repeatCount="indefinite"
+          />
+        </line>
+      </svg>
     </div>
   );
 }
