@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DocLayout, DocSection } from "@/components/layout/DocLayout";
 import { exposureArticle, getArticleUrl } from "@/content/articles";
+import { formatDate } from "@/lib/utils";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 
 const article = exposureArticle;
