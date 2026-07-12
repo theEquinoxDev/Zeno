@@ -10,6 +10,11 @@ const routes = [
     priority: 0.75,
     changeFrequency: "yearly" as const,
   },
+  {
+    path: "/blog/why-your-coding-knowledge-doesnt-translate-into-real-projects",
+    priority: 0.75,
+    changeFrequency: "yearly" as const,
+  },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" as const },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
