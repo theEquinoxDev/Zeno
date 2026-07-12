@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { DocLayout, DocSection } from "@/components/layout/DocLayout";
-import { exposureArticle, getArticleUrl } from "@/content/articles";
+import { realProjectsArticle, getArticleUrl } from "@/content/articles";
 import { formatDate } from "@/lib/utils";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 
-const article = exposureArticle;
+const article = realProjectsArticle;
 const articleUrl = getArticleUrl(article);
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ const structuredData = {
   mainEntityOfPage: articleUrl,
 };
 
-export default function ExposureArticlePage() {
+export default function RealProjectsArticlePage() {
   return (
     <DocLayout title={article.title} subtitle={article.description}>
       <script
@@ -62,7 +62,7 @@ export default function ExposureArticlePage() {
       <div className="border-y border-foreground/10 py-4 text-xs font-mono uppercase tracking-[0.18em] text-slate-500">
         <span>Written by {article.author}</span>
         <span className="mx-3 text-foreground/20">/</span>
-        <time dateTime={article.publishedAt}>May 2026</time>
+        <time dateTime={article.publishedAt}>Jul 2026</time>
       </div>
 
       {article.sections.map((section) => (
