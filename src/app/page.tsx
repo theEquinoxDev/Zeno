@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { HeroSection } from "@/components/landing/HeroSection";
-import { ProblemSection } from "@/components/landing/ProblemSection";
-import { TraceSection } from "@/components/landing/TraceSection";
-import { ExperienceSection } from "@/components/landing/ExperienceSection";
-import { PricingSection } from "@/components/landing/PricingSection";
-import { FaqSection } from "@/components/landing/FaqSection";
-import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
-import { FeedbackSection } from "@/components/landing/FeedbackSection";
-import { FooterSection } from "@/components/landing/FooterSection";
+import { HeroSection } from "@/components/landing/hero/HeroSection";
+import { ProblemSection } from "@/components/landing/problem/ProblemSection";
+import { TraceSection } from "@/components/landing/trace/TraceSection";
+import { ExperienceSection } from "@/components/landing/experience/ExperienceSection";
+import { CycleSection } from "@/components/landing/cycle/CycleSection";
+import { FaqSection } from "@/components/landing/faq/FaqSection";
+import { PricingSection } from "@/components/landing/pricing/PricingSection";
+import { OrbitRingSection } from "@/components/landing/orbit/OrbitRingSection";
+import { PhraseCycleSection } from "@/components/landing/phrase/PhraseCycleSection";
+import { FounderNoteSection } from "@/components/landing/founder/FounderNoteSection";
+import { FooterSection } from "@/components/landing/footer/FooterSection";
 import { getWaitlistCounts } from "@/lib/waitlist";
 import { siteConfig } from "@/lib/seo/site";
 
@@ -30,10 +32,12 @@ export default async function Home() {
       <ProblemSection />
       <TraceSection />
       <ExperienceSection />
-      <PricingSection />
+      <CycleSection />
       <FaqSection />
-      <FinalCtaSection />
-      <FeedbackSection />
+      <PricingSection />
+      <OrbitRingSection />
+      <PhraseCycleSection />
+      <FounderNoteSection />
       <FooterSection />
     </div>
   );

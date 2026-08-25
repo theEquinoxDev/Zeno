@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { PageHeader } from "./PageHeader";
-import { ThemeToggle } from "./ThemeToggle";
+
+// Re-export DocSection so callers can import both from a single path:
+// import { DocLayout, DocSection } from "@/components/layout/DocLayout"
+export { DocSection } from "./DocSection";
 
 type DocLayoutProps = {
   title: string;
@@ -9,17 +12,20 @@ type DocLayoutProps = {
   children: ReactNode;
 };
 
-type DocSectionProps = {
-  title: string;
-  children: ReactNode;
-};
+/**
+ * Shared shell for long-form doc-style pages: blog posts, /why,
+ * /privacy, /terms, /contact.
+ *
+ * Renders a centred content column with a PageHeader at the top
+ * and a navigation footer that links to sibling pages.
+ */
 
-const docPages = [
+const DOC_NAV_LINKS = [
   { label: "Why this exists", href: "/why" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Contact", href: "/contact" },
-];
+] as const;
 
 export function DocLayout({ title, subtitle, children }: DocLayoutProps) {
   return (
@@ -29,46 +35,31 @@ export function DocLayout({ title, subtitle, children }: DocLayoutProps) {
         <div className="space-y-10">{children}</div>
       </div>
 
-      <div className="border-t border-foreground/10 px-[clamp(28px,6vw,56px)] py-8">
+      <footer className="border-t border-foreground/10 px-[clamp(28px,6vw,56px)] py-8">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <nav aria-label="Doc pages" className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-foreground/25 shrink-0">
               Also
             </span>
-            {docPages.map((page) => (
+            {DOC_NAV_LINKS.map((link) => (
               <Link
-                key={page.href}
-                href={page.href}
+                key={link.href}
+                href={link.href}
                 className="text-xs text-slate-500 hover:text-foreground transition-colors"
               >
-                {page.label}
+                {link.label}
               </Link>
             ))}
-          </div>
-          <div className="flex items-center gap-4 shrink-0">
-            <ThemeToggle />
-            <Link
-              href="/"
-              className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/50 hover:text-primary transition-colors shrink-0"
-            >
-              ← Back to Zeno
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+          </nav>
 
-export function DocSection({ title, children }: DocSectionProps) {
-  return (
-    <section className="space-y-3">
-      <h2 className="text-xl font-semibold tracking-tight text-foreground">
-        {title}
-      </h2>
-      <div className="space-y-3 text-sm md:text-base text-slate-500 leading-relaxed">
-        {children}
-      </div>
-    </section>
+          <Link
+            href="/"
+            className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/50 hover:text-primary transition-colors shrink-0"
+          >
+            ← Back to Zeno
+          </Link>
+        </div>
+      </footer>
+    </div>
   );
 }
