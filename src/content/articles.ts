@@ -99,7 +99,7 @@ export const realProjectsArticle: Article = {
   title: "Why Your Coding Knowledge Doesn't Translate Into Real Projects",
   description:
     "A note on why tutorials, practice problems, and greenfield apps still leave a gap when you step into an existing codebase.",
-  author: "EquinoxDev",
+  author: "Aditya",
   publishedAt: "2026-07-12",
   updatedAt: "2026-07-12",
   canonicalPath:

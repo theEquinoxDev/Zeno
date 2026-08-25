@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { SurfaceCard } from "@/components/ui/SurfaceCard";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 
+
 const supportEmail = "equinoxdev32@gmail.com";
 
 const contactReasons = [
