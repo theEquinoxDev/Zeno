@@ -1,5 +1,7 @@
-import { ArrowRight } from "lucide-react";
-import { STACKS, ACTIVE_STACKS } from "@/lib/constants/stacks";
+import { STACKS, type StackMeta } from "@/lib/constants/stacks";
+import { OnboardingNav } from "./OnboardingNav";
+import { OnboardingActionBar } from "./OnboardingActionBar";
+import { OnboardingPrimaryButton, OnboardingBackButton } from "./OnboardingButtons";
 
 type FirstIssue = {
   title: string;
@@ -10,102 +12,69 @@ type FirstIssue = {
 type Props = {
   issue: FirstIssue;
   userName: string;
+  selectedStack: StackMeta;
   isPending: boolean;
   onAccept: () => void;
+  onBack: () => void;
 };
 
-export function AssignmentBrief({ issue, userName, isPending, onAccept }: Props) {
-  const activeTrack = ACTIVE_STACKS[0];
-  const lockedTracks = STACKS.filter((s) => !s.isActive);
-  const today = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+export function AssignmentBrief({ issue, userName, selectedStack, isPending, onAccept, onBack }: Props) {
+  const lockedStacks = STACKS.filter(
+    (s) => !s.isActive && s.disciplineKey === selectedStack.disciplineKey,
+  );
 
   return (
-    <div className="w-full max-w-lg bg-background border border-foreground/10">
-      <div className="flex items-center justify-between px-8 py-5 border-b border-foreground/10">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/40">
-          Zeno Platform
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary/70">
-          Assignment Brief
-        </span>
-      </div>
+    <div className="min-h-screen bg-background flex flex-col">
+      <OnboardingNav currentStep={3} userName={userName} />
 
-      <div className="px-8 pt-7 pb-6 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3">
-        <MetaLabel>Issued to</MetaLabel>
-        <MetaValue>{userName}</MetaValue>
+      <main className="flex-1 overflow-y-auto">
+        <div className="max-w-5xl mx-auto px-10 py-12">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-foreground/35">
+                Track
+              </span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-primary/70 border border-primary/20 bg-primary/6 px-2 py-0.5">
+                {selectedStack.label}
+              </span>
+              {lockedStacks.length > 0 && (
+                <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-foreground/30">
+                  {lockedStacks.map((s) => s.label).join(" · ")} — coming soon
+                </span>
+              )}
+            </div>
 
-        <MetaLabel>Date</MetaLabel>
-        <MetaValue>{today}</MetaValue>
-
-        <MetaLabel>Track</MetaLabel>
-        <div>
-          <MetaValue>{activeTrack?.label ?? "Backend Engineering"}</MetaValue>
-          {lockedTracks.length > 0 && (
-            <p className="font-mono text-[8px] uppercase tracking-[0.15em] text-foreground/30 mt-1">
-              {lockedTracks.map((t) => t.label).join(" · ")} — coming soon
+            <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-foreground/35 mb-2">
+              Company
             </p>
-          )}
+            <h1 className="text-2xl font-semibold text-foreground tracking-tight mb-2">
+              {issue.repo.companyName}
+            </h1>
+            <p className="text-sm text-foreground/50 leading-relaxed mb-10">
+              {issue.repo.productContext}
+            </p>
+
+            <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-foreground/35 mb-3">
+              Your First Assignment
+            </p>
+            <h2 className="text-lg font-medium text-foreground mb-3">
+              {issue.title}
+            </h2>
+            <p className="text-sm text-foreground/50 leading-relaxed">
+              {issue.surfaceBug}
+            </p>
+          </div>
         </div>
-      </div>
+      </main>
 
-      <div className="mx-8 border-t border-foreground/10 pt-6 pb-6">
-        <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-primary mb-3">
-          Company
-        </p>
-        <h2 className="text-xl font-semibold text-foreground tracking-tight mb-2">
-          {issue.repo.companyName}
-        </h2>
-        <p className="text-sm text-foreground/55 leading-relaxed">
-          {issue.repo.productContext}
-        </p>
-      </div>
-
-      <div className="mx-8 border-t border-foreground/10 pt-6 pb-8">
-        <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-primary mb-3">
-          Your First Assignment
-        </p>
-        <h3 className="text-base font-medium text-foreground mb-3">
-          {issue.title}
-        </h3>
-        <p className="text-sm text-foreground/55 leading-relaxed">
-          {issue.surfaceBug}
-        </p>
-      </div>
-
-      <div className="px-8 pb-8">
-        <button
-          onClick={onAccept}
-          disabled={isPending}
-          className="group w-full flex items-center justify-center gap-2.5 px-6 py-3 border border-foreground/15 bg-transparent hover:bg-foreground/[0.04] transition-colors font-mono text-[10px] uppercase tracking-[0.18em] text-primary disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isPending ? "Initializing…" : "Accept this Assignment"}
-          {!isPending && (
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-primary" />
-          )}
-        </button>
-
-        <p className="font-mono text-[8px] uppercase tracking-[0.15em] text-foreground/25 text-center mt-5">
-          More stacks and codebases rolling out soon
-        </p>
-      </div>
+      <OnboardingActionBar
+        back={<OnboardingBackButton onClick={onBack} disabled={isPending} label="Back" />}
+        forward={
+          <OnboardingPrimaryButton onClick={onAccept} disabled={isPending}>
+            {isPending ? "Initializing\u2026" : "Accept this Assignment"}
+          </OnboardingPrimaryButton>
+        }
+      />
     </div>
-  );
-}
-
-function MetaLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-foreground/35 pt-px">
-      {children}
-    </span>
-  );
-}
-
-function MetaValue({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="text-sm text-foreground font-medium">{children}</span>
   );
 }
