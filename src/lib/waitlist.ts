@@ -1,3 +1,4 @@
+import { unstable_cache, revalidatePath } from 'next/cache'
 import { prisma } from './prisma'
 
 export type JoinWaitlistInput = {
@@ -5,10 +6,17 @@ export type JoinWaitlistInput = {
   referrer?: string
 }
 
-export async function getWaitlistCounts() {
-  const total = await prisma.waitlistEntry.count()
-  return { total }
-}
+export const getWaitlistCounts = unstable_cache(
+  async () => {
+    const total = await prisma.waitlistEntry.count()
+    return { total }
+  },
+  ['waitlist-counts'],
+  {
+    revalidate: 60,
+    tags: ['waitlist-counts'],
+  }
+)
 
 export async function joinWaitlist(input: JoinWaitlistInput) {
   const normalizedEmail = input.email.trim().toLowerCase()
@@ -49,6 +57,8 @@ export async function joinWaitlist(input: JoinWaitlistInput) {
       },
     })
   })
+
+  revalidatePath('/')
 
   const counts = await getWaitlistCounts()
   return {
