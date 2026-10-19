@@ -23,7 +23,10 @@ function getEditorAssignment(identifier: string, userId: string) {
         },
       },
     },
-    submissions: { select: { id: true } },
+    submissions: {
+      select: { id: true },
+      orderBy: { createdAt: "desc" as const },
+    },
   };
 
   return prisma.assignment
@@ -63,18 +66,11 @@ export default async function EditorPage({ params }: Props) {
   const savedPatches = normalizePatchMap(assignment.savedState);
   const savedState = savedPatches ? applyPatches(baseFiles, savedPatches) : null;
 
-  const [hintUsages, user] = await Promise.all([
-    prisma.hintUsage.findMany({
-      where: { userId: session.user.id, issueId: assignment.issueId },
-      select: { hintLevel: true },
-    }),
-    prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { evaluationsUsedToday: true, evaluationResetAt: true },
-    }),
-  ]);
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { evaluationsUsedToday: true, evaluationResetAt: true },
+  });
 
-  const hintsRevealed = hintUsages.length;
   const evaluationsUsedToday = user
     ? getDailyUsage({
         used: user.evaluationsUsedToday,
@@ -93,10 +89,11 @@ export default async function EditorPage({ params }: Props) {
       title: assignment.issue.title,
       surfaceBug: assignment.issue.surfaceBug,
       breakageStory: assignment.issue.breakageStory,
+      bugImpact: assignment.issue.bugImpact,
       filesInvolved: assignment.issue.filesInvolved,
-      hint1: assignment.issue.hint1,
-      hint2: assignment.issue.hint2,
-      hint3: assignment.issue.hint3,
+      interviewRelevance: assignment.issue.interviewRelevance,
+      companiesAskThis: assignment.issue.companiesAskThis,
+      simulatedComments: assignment.issue.simulatedComments,
       difficulty: assignment.issue.difficulty,
       bugType: assignment.issue.bugType,
       repo: {
@@ -104,9 +101,9 @@ export default async function EditorPage({ params }: Props) {
         productContext: assignment.issue.repo.productContext,
       },
     },
-    hintsRevealed,
     attemptCount: assignment.submissions.length,
     evaluationsUsedToday,
+    latestSubmissionId: assignment.submissions[0]?.id ?? null,
   };
 
   return <EditorShell data={data} />;

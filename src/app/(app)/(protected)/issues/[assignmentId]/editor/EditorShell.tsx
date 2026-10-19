@@ -9,7 +9,6 @@ import { useLocalBackup, readLocalBackup } from "@/hooks/useLocalBackup";
 import { FileTree } from "@/components/editor/FileTree";
 import { CodeEditor } from "@/components/editor/CodeEditor";
 import { EditorToolbar } from "@/components/editor/EditorToolbar";
-import { EditorHintBanner } from "@/components/editor/EditorHintBanner";
 import { IssuePanel } from "@/components/issue/IssuePanel";
 import { SubmitModal } from "@/components/editor/SubmitModal";
 import {
@@ -41,9 +40,8 @@ export function EditorShell({ data }: Props) {
   useEffect(() => {
     const localBackup = readLocalBackup(data.assignmentId);
     const savedState = localBackup ?? data.savedState;
-    hydrate(data.baseFiles, savedState, data.hintsRevealed);
-  }, [data.assignmentId, data.baseFiles, data.hintsRevealed, data.savedState, hydrate]);
-
+    hydrate(data.baseFiles, savedState);
+  }, [data.assignmentId, data.baseFiles, data.savedState, hydrate]);
   useAutosave(data.assignmentId);
   useLocalBackup(data.assignmentId);
 
@@ -60,7 +58,7 @@ export function EditorShell({ data }: Props) {
     const diff = computeUnifiedDiff(baseFiles, userFiles);
     if (!hasMeaningfulChanges(diff)) {
       setSubmitError(
-        "Your changes look too small. Make sure you've addressed the bug."
+        "No changes detected. Make sure you've modified the file to address the bug."
       );
       return;
     }
@@ -100,6 +98,7 @@ export function EditorShell({ data }: Props) {
         assignmentId={data.assignmentId}
         issueTitle={data.issue.title}
         companyName={data.issue.repo.companyName}
+        latestSubmissionId={data.latestSubmissionId}
         onSubmit={handleSubmitClick}
       />
 
@@ -111,7 +110,6 @@ export function EditorShell({ data }: Props) {
 
       <div className="flex flex-1 overflow-hidden">
         <aside className="w-60 shrink-0 bg-black border-r border-[#111111] flex flex-col overflow-hidden">
-          <EditorHintBanner />
           <FileTree
             paths={Object.keys(data.baseFiles)}
             activeFile={activeFile}
@@ -167,8 +165,12 @@ export function EditorShell({ data }: Props) {
           </div>
         </main>
 
-        <aside className="w-80 shrink-0 overflow-hidden">
-          <IssuePanel issue={data.issue} />
+        <aside className="w-88 xl:w-[380px] shrink-0 overflow-hidden">
+          <IssuePanel
+            issue={data.issue}
+            attemptCount={data.attemptCount}
+            evaluationsUsedToday={data.evaluationsUsedToday}
+          />
         </aside>
       </div>
 
