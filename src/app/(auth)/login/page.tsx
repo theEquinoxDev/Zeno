@@ -1,108 +1,63 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
+import { AuthCard } from "@/components/auth/AuthCard";
+import { AuthBackground } from "@/components/auth/AuthBackground";
 
 export const metadata: Metadata = {
-  title: "Login",
+  title: "Login | Zeno",
   description: "Sign in to Zeno to simulate real codebase work and track your progress.",
 };
 
-import { AuthCard } from "@/components/auth/AuthCard";
-import { PastTimeline } from "@/components/auth/PastTimeline";
-import { FutureTimeline } from "@/components/auth/FutureTimeline";
-
-
-
-function SplitBackground() {
-  return (
-    <div className="absolute inset-0 flex pointer-events-none">
-      <div className="w-1/2 bg-background" />
-      <div className="w-1/2 bg-[#061f21]" />
-    </div>
-  );
-}
-
-function DividerLine() {
-  return (
-    <div className="absolute left-0 right-0 pointer-events-none z-0" style={{ top: "50%", transform: "translateY(-50%)" }}>
-      <svg className="w-full h-4 overflow-visible">
-        <line
-          x1="0"
-          y1="8"
-          x2="50%"
-          y2="8"
-          stroke="var(--color-slate-800)"
-          strokeWidth="1.5"
-        />
-        <line
-          x1="50%"
-          y1="8"
-          x2="100%"
-          y2="8"
-          stroke="rgba(255,255,255,0.15)"
-          strokeWidth="1.5"
-        />
-        <line
-          x1="0"
-          y1="8"
-          x2="50%"
-          y2="8"
-          stroke="var(--color-slate-500)"
-          strokeWidth="1.5"
-          strokeDasharray="6,4"
-          opacity="0.6"
-        >
-          <animate
-            attributeName="stroke-dashoffset"
-            values="20;0"
-            dur="2.5s"
-            repeatCount="indefinite"
-          />
-        </line>
-        <line
-          x1="50%"
-          y1="8"
-          x2="100%"
-          y2="8"
-          stroke="#5ca3a6"
-          strokeWidth="1.5"
-          strokeDasharray="6,4"
-          opacity="0.95"
-        >
-          <animate
-            attributeName="stroke-dashoffset"
-            values="20;0"
-            dur="1.8s"
-            repeatCount="indefinite"
-          />
-        </line>
-      </svg>
-    </div>
-  );
-}
-
 export default function LoginPage() {
   return (
-    <div className="h-screen flex flex-col overflow-hidden relative">
-      <SplitBackground />
+    <div className="h-screen max-h-screen overflow-hidden flex flex-col justify-between relative bg-background text-foreground selection:bg-primary selection:text-background">
+      <AuthBackground />
 
-      <div className="relative z-10 flex-none px-10 pt-8">
+      <header className="relative z-10 flex-none px-6 sm:px-10 py-3.5 flex items-center justify-between border-b border-foreground/10 bg-background/80 backdrop-blur-md">
         <Logo />
-      </div>
 
-      <div className="relative z-10 flex-1 flex lg:hidden items-center justify-center px-8">
-        <AuthCard />
-      </div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-foreground/60 hover:text-foreground transition-colors group"
+        >
+          <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-foreground/60" />
+          <span>Return to site</span>
+        </Link>
+      </header>
 
-      <div className="relative z-10 flex-1 hidden lg:block">
-        <DividerLine />
-        <PastTimeline />
-        <FutureTimeline />
-
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-72">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-2 min-h-0">
+        <div className="w-full max-w-[400px]">
           <AuthCard />
         </div>
-      </div>
+      </main>
+
+      <footer className="relative z-10 flex-none py-2.5 px-6 sm:px-10 border-t border-foreground/10 bg-background/80 backdrop-blur-md">
+        <div className="flex items-center justify-between text-[11px] text-foreground/50 font-mono">
+          <span>&copy; {new Date().getFullYear()} Zeno</span>
+          <div className="flex items-center gap-4 text-[10px] uppercase tracking-wider">
+            <Link
+              href="/terms"
+              className="hover:text-foreground transition-colors"
+            >
+              Terms
+            </Link>
+            <Link
+              href="/privacy"
+              className="hover:text-foreground transition-colors"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/contact"
+              className="hover:text-foreground transition-colors"
+            >
+              Contact
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
