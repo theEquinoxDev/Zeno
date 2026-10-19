@@ -1,6 +1,6 @@
 import { absoluteUrl } from "@/lib/seo/site";
 
-export type ArticleSection = {
+type ArticleSection = {
   title: string;
   paragraphs: string[];
 };
@@ -17,7 +17,7 @@ export type Article = {
   sections: ArticleSection[];
 };
 
-export const exposureArticle: Article = {
+const exposureArticle: Article = {
   slug: "you-do-not-lack-skills-you-lack-exposure",
   title: "You Do Not Lack Skills. You Lack Exposure",
   description:
@@ -94,7 +94,7 @@ export const exposureArticle: Article = {
   ],
 };
 
-export const realProjectsArticle: Article = {
+const realProjectsArticle: Article = {
   slug: "why-your-coding-knowledge-doesnt-translate-into-real-projects",
   title: "Why Your Coding Knowledge Doesn't Translate Into Real Projects",
   description:

@@ -77,20 +77,30 @@ export default async function ArticlePage({ params }: Props) {
   };
 
   return (
-    <DocLayout title={article.title} subtitle={article.description}>
+    <DocLayout
+      eyebrow="Dispatch // Article"
+      title={article.title}
+      subtitle={article.description}
+      meta={
+        <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.18em] text-slate-500">
+          <span>By {article.author}</span>
+          <span className="text-foreground/20">/</span>
+          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+        </div>
+      }
+      maxWidth="3xl"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <div className="border-y border-foreground/10 py-4 text-xs font-mono uppercase tracking-[0.18em] text-slate-500">
-        <span>Written by {article.author}</span>
-        <span className="mx-3 text-foreground/20">/</span>
-        <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-      </div>
-
-      {article.sections.map((section) => (
-        <DocSection key={section.title} title={section.title}>
+      {article.sections.map((section, idx) => (
+        <DocSection
+          key={section.title}
+          index={`0${idx + 1} // Section`}
+          title={section.title}
+        >
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
