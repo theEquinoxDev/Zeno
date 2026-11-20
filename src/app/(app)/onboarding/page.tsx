@@ -14,7 +14,10 @@ export default async function OnboardingPage() {
 
   const entries = await Promise.all(
     ACTIVE_STACKS.map(async (stack) => {
-      const issue = await getFirstIssueForStack(stack.stackType as StackType);
+      const issue = await getFirstIssueForStack(
+        stack.stackType as StackType,
+        stack.disciplineKey,
+      );
       return [stack.key, issue] as const;
     }),
   );

@@ -15,7 +15,10 @@ export async function acceptAssignment(stackKey: string) {
   const stackMeta = ACTIVE_STACKS.find((s) => s.key === stackKey);
   if (!stackMeta) throw new Error(`Stack "${stackKey}" is not active.`);
 
-  const issue = await getFirstIssueForStack(stackMeta.stackType as StackType);
+  const issue = await getFirstIssueForStack(
+    stackMeta.stackType as StackType,
+    stackMeta.disciplineKey,
+  );
   if (!issue) throw new Error(`No BEGINNER issue found for "${stackMeta.label}".`);
 
   const existing = await prisma.assignment.findUnique({

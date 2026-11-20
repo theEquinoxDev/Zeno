@@ -39,16 +39,6 @@ export type SaveEditorResponse = {
   savedAt: string;
 };
 
-export type RevealHintRequest = {
-  issueId: string;
-  level: "LEVEL_1" | "LEVEL_2" | "LEVEL_3";
-};
-
-export type RevealHintResponse = {
-  ok: true;
-  level: "LEVEL_1" | "LEVEL_2" | "LEVEL_3";
-};
-
 export type RateEvaluationRequest = {
   evaluationId: string;
   isPositive: boolean;
