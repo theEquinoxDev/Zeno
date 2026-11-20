@@ -1,7 +1,6 @@
 import type { DefaultSession } from "next-auth";
 import type { UserLevel, StackType } from "@/generated/prisma/client";
 
-
 declare module "next-auth" {
   interface Session {
     user: {
@@ -13,8 +12,18 @@ declare module "next-auth" {
   }
 
   interface User {
-    onboardingCompleted: boolean;
-    currentLevel: UserLevel;
-    selectedStack: StackType | null;
+    id: string;
+    onboardingCompleted?: boolean;
+    currentLevel?: UserLevel;
+    selectedStack?: StackType | null;
+  }
+}
+
+declare module "next-auth/jwt" {
+  interface JWT {
+    id?: string;
+    onboardingCompleted?: boolean;
+    currentLevel?: UserLevel;
+    selectedStack?: StackType | null;
   }
 }
