@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/image.png?v=2",
         width: 1200,
         height: 630,
-        alt: "Zeno — Practice real codebase work",
+        alt: "Zeno — Simulate real codebase work",
       },
     ],
   },
@@ -113,6 +113,7 @@ const structuredData = {
   ],
 };
 
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -127,6 +128,18 @@ export default function RootLayout({
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 9999,
+              pointerEvents: "none",
+              opacity: 0.032,
+              backgroundImage:
+                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E\")",
+            }}
           />
           {children}
           <Analytics />
