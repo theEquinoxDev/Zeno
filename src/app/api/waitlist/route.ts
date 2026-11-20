@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { Resend } from "resend";
 import { getWaitlistCounts, joinWaitlist } from "@/lib/waitlist";
 import { joinWaitlistSchema } from "@/lib/validation/waitlist";
@@ -17,7 +18,7 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>You're on the Zeno waitlist</title>
+  <title>Welcome to Zeno</title>
 </head>
 <body style="margin:0;padding:0;background:#f5f2ec;font-family:Arial,Helvetica,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f2ec;padding:40px 20px;">
@@ -45,16 +46,16 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
 
               <div style="width:28px;height:2px;background:#156874;margin-bottom:24px;"></div>
 
-              <p style="margin:0 0 6px;font-family:monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,54,49,0.5);">Position #${position}</p>
+              <p style="margin:0 0 6px;font-family:monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,54,49,0.5);">Member #${position}</p>
 
-              <h1 style="margin:0 0 20px;font-size:22px;font-weight:700;color:#003631;line-height:1.3;">You're on the waitlist.</h1>
+              <h1 style="margin:0 0 20px;font-size:22px;font-weight:700;color:#003631;line-height:1.3;">Welcome to Zeno.</h1>
 
               <p style="margin:0 0 14px;font-size:15px;color:#45524f;line-height:1.7;">
-                Thanks for signing up. Zeno is a place to practice navigating real, messy codebases before you're expected to do it at work.
+                Your access is confirmed. Zeno is where engineers practice navigating real, messy codebases before being expected to do it in high-stakes production.
               </p>
 
               <p style="margin:0 0 28px;font-size:15px;color:#45524f;line-height:1.7;">
-                I'll email you directly when your spot opens up. No newsletters, no drip campaigns.
+                You can now log in and begin exploring simulated architectures, working through production bug reports, and submitting pull requests for automated senior review.
               </p>
 
               <div style="height:1px;background:rgba(0,54,49,0.08);margin-bottom:24px;"></div>
@@ -74,7 +75,7 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
                 </tr>
                 <tr>
                   <td style="padding:8px 0;">
-                    <span style="font-size:13px;color:#55635f;">Feedback on how you approached the work</span>
+                    <span style="font-size:13px;color:#55635f;">Automated senior engineer pull request review</span>
                   </td>
                 </tr>
               </table>
@@ -101,16 +102,16 @@ async function sendWaitlistConfirmationEmail(to: string, position: number) {
 </html>
 `;
 
-  const text = `You're on the Zeno waitlist — position #${position}.
+  const text = `Welcome to Zeno — Member #${position}.
 
-Thanks for signing up. Zeno is a place to practice navigating real, messy codebases before you're expected to do it at work.
+Your access is confirmed. Zeno is where engineers practice navigating real, messy codebases before being expected to do it in high-stakes production.
 
-I'll email you directly when your spot opens up. No newsletters, no drip campaigns.
+You can now log in and begin exploring simulated architectures, working through production bug reports, and submitting pull requests for automated senior review.
 
 What to expect:
 - Real codebases, not toy projects
 - Real bugs to trace and fix
-- Feedback on how you approached the work
+- Automated senior engineer pull request review
 
 ---
 You're receiving this because you signed up at tryzeno.tech. If this wasn't you, ignore this email.
@@ -120,13 +121,11 @@ Zeno | India | hello@tryzeno.tech`;
     from: resendFromEmail,
     replyTo: "hello@tryzeno.tech",
     to,
-    subject: `Waitlist confirmed — Zeno (#${position})`,
+    subject: `Access confirmed — Welcome to Zeno (#${position})`,
     html,
     text,
   });
 }
-
-
 
 export async function GET() {
   try {
@@ -168,11 +167,12 @@ export async function POST(request: Request) {
     const result = await joinWaitlist(parsed.data);
 
     if (result.created) {
+      revalidatePath("/");
       await sendWaitlistConfirmationEmail(
         result.entry.email,
         result.entry.position,
       ).catch((error) => {
-        console.error("Failed to send waitlist confirmation email", error);
+        console.error("Failed to send confirmation email", error);
       });
     }
 
@@ -188,7 +188,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Failed to join waitlist", error);
     return NextResponse.json(
-      { ok: false, error: "Failed to join waitlist" },
+      { ok: false, error: "Failed to process request" },
       { status: 500 },
     );
   }

@@ -64,11 +64,7 @@ enum StackType {
   REACT_NATIVE
 }
 
-enum HintRevealLevel {
-  LEVEL_1
-  LEVEL_2
-  LEVEL_3
-}
+
 
 model User {
   id                    String    @id @default(cuid())
@@ -78,6 +74,7 @@ model User {
   email                 String?   @unique
   emailVerified         DateTime?
   image                 String?
+  passwordHash          String?
   githubId              String?   @unique
   githubUsername        String?   @unique
   githubAvatarUrl       String?
@@ -95,15 +92,12 @@ model User {
   skipResetAt           DateTime  @default(now())
   onboardingCompleted   Boolean   @default(false)
   onboardingCompletedAt DateTime?
-  isFlagged             Boolean   @default(false)
-  flagReason            String?
   accounts              Account[]
   sessions              Session[]
   assignments           Assignment[]
   submissions           Submission[]
-  hintUsages            HintUsage[]
+
   evaluationRatings     EvaluationRating[]
-  weeklyDigestLogs      WeeklyDigestLog[]
   waitlistEntry         WaitlistEntry?
 
   @@index([email])
@@ -161,7 +155,6 @@ model Repo {
   productContext String    @db.Text
   baseFiles      Json
   isActive       Boolean   @default(true)
-  version        Int       @default(1)
   issues         Issue[]
 
   @@index([stack])
@@ -191,15 +184,13 @@ model Issue {
   companiesAskThis    String[]
   referenceSolution   String          @db.Text
   seniorApproach      String          @db.Text
-  hint1               String          @db.Text
-  hint2               String          @db.Text
-  hint3               String          @db.Text
+
   simulatedComments   Json
   regressionRisks     String          @db.Text
   status              IssueStatus     @default(AVAILABLE)
   orderIndex          Int             @default(0)
   assignments         Assignment[]
-  hintUsages          HintUsage[]
+
 
   @@index([repoId])
   @@index([difficulty])
@@ -221,7 +212,6 @@ model Assignment {
   lastActivityAt    DateTime         @default(now())
   expiresAt         DateTime
   skippedAt         DateTime?
-  skipReason        String?
   completedAt       DateTime?
   finalScore        Float?
   submittedAt       DateTime?
@@ -247,7 +237,6 @@ model Submission {
   filesChanged  String[]
   linesAdded    Int              @default(0)
   linesRemoved  Int              @default(0)
-  isMinimumDiff Boolean          @default(false)
   status        SubmissionStatus @default(PENDING)
   attemptNumber Int              @default(1)
   evaluation    Evaluation?
@@ -302,19 +291,7 @@ model EvaluationRating {
   @@index([isPositive])
 }
 
-model HintUsage {
-  id        String          @id @default(cuid())
-  createdAt DateTime        @default(now())
-  userId    String
-  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  issueId   String
-  issue     Issue           @relation(fields: [issueId], references: [id])
-  hintLevel HintRevealLevel
 
-  @@unique([userId, issueId, hintLevel])
-  @@index([userId])
-  @@index([issueId])
-}
 
 model ScoreHistory {
   id           String    @id @default(cuid())
@@ -330,24 +307,7 @@ model ScoreHistory {
   @@index([userId, createdAt])
 }
 
-model WeeklyDigestLog {
-  id               String   @id @default(cuid())
-  sentAt           DateTime @default(now())
-  userId           String
-  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  weekStart        DateTime
-  weekEnd          DateTime
-  scoreStart       Float
-  scoreEnd         Float
-  issuesCompleted  Int
-  submissionsMade  Int
-  emailDelivered   Boolean  @default(false)
-  emailError       String?
 
-  @@unique([userId, weekStart])
-  @@index([userId])
-  @@index([sentAt])
-}
 
 model WaitlistEntry {
   id             String    @id @default(cuid())
@@ -372,23 +332,7 @@ model FeedbackNote {
   @@index([createdAt])
 }
 
-model IssueTemplate {
-  id                      String          @id @default(cuid())
-  createdAt               DateTime        @default(now())
-  name                    String          @unique
-  description             String
-  bugType                 BugType
-  difficulty              DifficultyLevel
-  concepts                String[]
-  surfaceBugPrompt        String          @db.Text
-  hiddenImplicationPrompt String          @db.Text
-  exampleBefore           String          @db.Text
-  exampleAfter            String          @db.Text
-  timesUsed               Int             @default(0)
 
-  @@index([bugType])
-  @@index([difficulty])
-}
 
 model EvaluationCache {
   id           String   @id @default(cuid())
@@ -403,13 +347,4 @@ model EvaluationCache {
   @@index([diffHash])
 }
 
-model RateLimitLog {
-  id        String   @id @default(cuid())
-  createdAt DateTime @default(now())
-  userId    String
-  action    String
-  date      String
 
-  @@index([userId, date])
-  @@index([action])
-}
