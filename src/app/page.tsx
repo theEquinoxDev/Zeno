@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import { HeroSection } from "@/components/landing/hero/HeroSection";
 import { ProblemSection } from "@/components/landing/problem/ProblemSection";
 import { TraceSection } from "@/components/landing/trace/TraceSection";
-import { ExperienceSection } from "@/components/landing/experience/ExperienceSection";
-import { CycleSection } from "@/components/landing/cycle/CycleSection";
-import { FaqSection } from "@/components/landing/faq/FaqSection";
+import { WorkflowSection } from "@/components/landing/workflow/WorkflowSection";
+import { GainsSection } from "@/components/landing/gains/GainsSection";
 import { PricingSection } from "@/components/landing/pricing/PricingSection";
-import { OrbitRingSection } from "@/components/landing/orbit/OrbitRingSection";
-import { PhraseCycleSection } from "@/components/landing/phrase/PhraseCycleSection";
-import { FounderNoteSection } from "@/components/landing/founder/FounderNoteSection";
+import { FaqSection } from "@/components/landing/faq/FaqSection";
+import { CtaSection } from "@/components/landing/cta/CtaSection";
 import { FooterSection } from "@/components/landing/footer/FooterSection";
 import { getWaitlistCounts } from "@/lib/waitlist";
 import { siteConfig } from "@/lib/seo/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: siteConfig.title,
@@ -31,13 +29,11 @@ export default async function Home() {
       <HeroSection initialTotalPeople={total} />
       <ProblemSection />
       <TraceSection />
-      <ExperienceSection />
-      <CycleSection />
-      <FaqSection />
+      <WorkflowSection />
+      <GainsSection />
       <PricingSection />
-      <OrbitRingSection />
-      <PhraseCycleSection />
-      <FounderNoteSection />
+      <FaqSection />
+      <CtaSection />
       <FooterSection />
     </div>
   );

@@ -13,10 +13,16 @@ export const metadata: Metadata = {
 export default function WhyPage() {
   return (
     <DocLayout
-      title="Why this exists"
+      eyebrow="Origin // 01 · Thesis"
+      title={
+        <>
+          Why this <span className="text-primary">exists</span>.
+        </>
+      }
       subtitle="Most developers learn to build from scratch, but not how to navigate what already exists."
+      maxWidth="3xl"
     >
-      <DocSection title="TL;DR">
+      <DocSection index="01 // Summary" title="TL;DR">
         <p>
           Most developers spend a lot of time learning how to build projects
           from scratch, but far less time learning how to navigate unfamiliar
@@ -26,7 +32,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="Controlled environments">
+      <DocSection index="02 // The Classroom" title="Controlled environments">
         <p>
           Modern development education is heavily centered around controlled
           environments. Tutorials provide guided structure. Personal projects
@@ -38,7 +44,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="Real systems">
+      <DocSection index="03 // The Workplace" title="Real systems">
         <p>
           Real-world systems are different. Large codebases evolve over time.
           Logic is distributed across multiple layers. Patterns vary between
@@ -48,7 +54,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="The gap">
+      <DocSection index="04 // The Transition" title="The gap">
         <p>
           For many developers, the difficulty is not syntax or framework
           knowledge. The difficulty is exposure to unfamiliar systems. There is
@@ -59,7 +65,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="Open source context">
+      <DocSection index="05 // Pre-requisites" title="Open source context">
         <p>
           Open source contribution remains one of the best ways to gain that
           exposure. Working with real systems, real collaborators, and real
@@ -69,7 +75,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="What this platform does">
+      <DocSection index="06 // The Mission" title="What this platform does">
         <p>
           The gap between tutorials and large real-world repositories can feel
           larger than expected, especially for people who have not spent much
@@ -81,7 +87,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="The focus">
+      <DocSection index="07 // Philosophy" title="The focus">
         <p>
           The focus is not competitive problem solving or memorizing patterns.
           The focus is developing comfort inside realistic engineering
@@ -92,7 +98,7 @@ export default function WhyPage() {
         </p>
       </DocSection>
 
-      <DocSection title="Core idea">
+      <DocSection index="08 // Conclusion" title="Core idea">
         <p>
           The platform is still actively being developed and will continue
           evolving over time, but the core idea remains consistent: developers

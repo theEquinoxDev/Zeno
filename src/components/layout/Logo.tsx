@@ -5,11 +5,17 @@ type LogoProps = {
   className?: string;
   size?: number;
   priority?: boolean;
+  href?: string;
 };
 
-export function Logo({ className = "", size = 32, priority = false }: LogoProps) {
+export function Logo({
+  className = "",
+  size = 32,
+  priority = false,
+  href = "/",
+}: LogoProps) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2.5 select-none w-fit ${className}`}>
+    <Link href={href} className={`inline-flex items-center gap-2.5 select-none w-fit ${className}`}>
       <div 
         className="flex shrink-0 items-center justify-center overflow-hidden rounded-sm"
         style={{ width: size, height: size }}
