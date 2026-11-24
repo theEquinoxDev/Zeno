@@ -38,8 +38,9 @@ export default function PrivacyPage() {
 
       <DocSection index="03 // Processing" title="Third-Party Processing">
         <p>
-          We use Google Gemini for automated review feedback, Vercel for
-          hosting, Neon for the database, and Resend for emails.
+          We use AI processing via Vercel AI Gateway for automated review
+          feedback, Vercel for hosting, Neon for the database, and Resend for
+          emails.
         </p>
       </DocSection>
 
