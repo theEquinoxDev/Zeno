@@ -28,7 +28,7 @@ export const plans: PricingPlan[] = [
   },
   {
     name: "Pro",
-    price: "19",
+    price: "499",
     period: "month",
     description:
       "For engineers ready to bridge the gap between hobby and senior production code.",
