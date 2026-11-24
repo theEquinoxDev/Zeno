@@ -39,7 +39,7 @@ export function PricingSection() {
 
                 <div className="mt-4 flex items-baseline gap-1.5">
                   <span className="text-3xl font-semibold leading-none text-foreground tracking-tight">
-                    {plan.price !== "Custom" && "$"}
+                    {plan.price !== "Custom" && "₹"}
                     {plan.price}
                   </span>
                   <span className="text-xs text-slate-500 font-mono uppercase tracking-wider">
