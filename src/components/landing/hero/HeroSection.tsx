@@ -32,8 +32,8 @@ export function HeroSection({ initialTotalPeople }: HeroSectionProps) {
         </div>
 
         <h1 className="mb-6 text-[2.5rem] sm:text-[3.6rem] md:text-[4.6rem] font-semibold leading-[1.08] tracking-[-0.035em] text-foreground max-w-4xl text-balance">
-          Four years of theory.<br className="hidden sm:block" />{" "}
-          <span className="text-primary">Zero days of reality.</span>
+          Debug real codebases.<br className="hidden sm:block" />{" "}
+          <span className="text-primary">Get senior PR reviews.</span>
         </h1>
 
         <p className="mb-9 text-base sm:text-lg text-slate-500 max-w-xl leading-relaxed">
