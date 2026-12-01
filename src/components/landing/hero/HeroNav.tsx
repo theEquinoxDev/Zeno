@@ -95,15 +95,6 @@ export function HeroNav({ totalPeople }: HeroNavProps) {
             <CtaButton
               href="/login"
               label="Sign in"
-              variant="ghost"
-              size="sm"
-              showArrow={false}
-              className="hidden sm:inline-flex"
-            />
-
-            <CtaButton
-              href="/login"
-              label="Get started"
               variant="primary"
               size="sm"
               showArrow={false}
