@@ -11,7 +11,7 @@ export function PricingSection() {
           Pricing plans
         </div>
         <h2 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-          Flexible pricing for <span className="text-primary">developers</span>.
+          Simple pricing for <span className="text-primary">developers</span>.
         </h2>
       </div>
 
