@@ -66,31 +66,41 @@ enum StackType {
 
 
 
+enum SubscriptionPlan {
+  FREE
+  PRO
+  TEAM
+}
+
 model User {
-  id                    String    @id @default(cuid())
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
+  id                    String           @id @default(cuid())
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
   name                  String?
-  email                 String?   @unique
+  email                 String?          @unique
   emailVerified         DateTime?
   image                 String?
   passwordHash          String?
-  githubId              String?   @unique
-  githubUsername        String?   @unique
+  githubId              String?          @unique
+  githubUsername        String?          @unique
   githubAvatarUrl       String?
   githubProfileUrl      String?
   displayName           String?
   bio                   String?
   selectedStack         StackType?
-  currentLevel          UserLevel @default(BEGINNER)
-  averageScore          Float     @default(0)
-  totalSubmissions      Int       @default(0)
-  completedIssues       Int       @default(0)
-  evaluationsUsedToday  Int       @default(0)
-  evaluationResetAt     DateTime  @default(now())
-  skipsUsedThisWeek     Int       @default(0)
-  skipResetAt           DateTime  @default(now())
-  onboardingCompleted   Boolean   @default(false)
+  currentLevel          UserLevel        @default(BEGINNER)
+  averageScore          Float            @default(0)
+  totalSubmissions      Int              @default(0)
+  completedIssues       Int              @default(0)
+  evaluationsUsedToday  Int              @default(0)
+  evaluationResetAt     DateTime         @default(now())
+  skipsUsedThisWeek     Int              @default(0)
+  skipResetAt           DateTime         @default(now())
+  plan                  SubscriptionPlan @default(FREE)
+  dodoCustomerId        String?          @unique
+  dodoSubscriptionId    String?          @unique
+  planExpiresAt         DateTime?
+  onboardingCompleted   Boolean          @default(false)
   onboardingCompletedAt DateTime?
   accounts              Account[]
   sessions              Session[]
