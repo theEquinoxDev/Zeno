@@ -11,6 +11,7 @@ import {
 import { applyPatches } from "@/lib/editor/patch";
 import { normalizeFileMap, normalizePatchMap } from "@/lib/editor/file-map";
 import { getDailyUsage } from "@/lib/rate-limit";
+import { getPlanLimits } from "@/lib/billing/plan";
 import { canSubmit } from "@/lib/issues/validate";
 import { expireIfStale } from "@/lib/issues/expire";
 import type { SubmitRequest, SubmitResponse, ApiError } from "@/types/api";
@@ -57,7 +58,12 @@ export async function POST(req: Request) {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { evaluationsUsedToday: true, evaluationResetAt: true },
+    select: {
+      evaluationsUsedToday: true,
+      evaluationResetAt: true,
+      plan: true,
+      planExpiresAt: true,
+    },
   });
 
   if (!user) {
@@ -65,13 +71,14 @@ export async function POST(req: Request) {
   }
 
   const now = new Date();
+  const limits = getPlanLimits(user.plan, user.planExpiresAt, now);
   const { isNewDay, usedToday } = getDailyUsage({
     used: user.evaluationsUsedToday,
     resetAt: user.evaluationResetAt,
     now,
   });
 
-  if (usedToday >= 5) {
+  if (usedToday >= limits.dailyEvaluations) {
     return NextResponse.json({ error: "Daily evaluation limit reached" } satisfies ApiError, { status: 429 });
   }
 
