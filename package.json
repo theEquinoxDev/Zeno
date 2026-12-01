@@ -8,11 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "db:seed": "npx tsx prisma/seed.ts",
-    "parse-content": "npx tsx scripts/parse-markdown.ts"
+    "db:seed": "npx tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@ai-sdk/google": "^3.0.67",
     "@auth/prisma-adapter": "^2.11.2",
     "@monaco-editor/react": "^4.7.0",
     "@prisma/adapter-pg": "^7.8.0",
