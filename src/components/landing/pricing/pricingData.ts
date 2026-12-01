@@ -29,7 +29,7 @@ export const plans: PricingPlan[] = [
   },
   {
     name: "Pro",
-    price: "9",
+    price: "499",
     period: "month",
     description:
       "Built for active interview prep with unlimited reviews and reference solutions.",
