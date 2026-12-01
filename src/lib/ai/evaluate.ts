@@ -1,21 +1,35 @@
-import { createProvider } from "./provider";
-import { GeminiProvider } from "./providers/gemini";
+import { generateText } from "ai";
+import { DEFAULT_MODEL_ID, getGatewayModel } from "./provider";
 import { buildPrompt, PROMPT_VERSION } from "./prompts";
 import { parseEvaluationResponse } from "./parse";
-import type { EvaluationInput, EvaluationResult } from "./types";
+import {
+  AIProviderError,
+  type EvaluationInput,
+  type EvaluationResult,
+} from "./types";
 
 const TEMPERATURE = parseFloat(process.env.AI_TEMPERATURE ?? "0.3");
 const MAX_TOKENS = parseInt(process.env.AI_MAX_TOKENS ?? "1800", 10);
 
-export async function runEvaluation(input: EvaluationInput): Promise<EvaluationResult> {
-  let provider = createProvider();
+function getStatusCode(err: unknown): number | undefined {
+  if (typeof err === "object" && err !== null && "statusCode" in err) {
+    const code = (err as { statusCode?: unknown }).statusCode;
+    return typeof code === "number" ? code : undefined;
+  }
+  return undefined;
+}
+
+export async function runEvaluation(
+  input: EvaluationInput,
+): Promise<EvaluationResult> {
   const { system, user } = buildPrompt(input);
 
   try {
-    const { text: rawResponse, tokensUsed } = await provider.complete({
+    const { text: rawResponse, usage } = await generateText({
+      model: getGatewayModel(),
       system,
-      user,
-      maxTokens: MAX_TOKENS,
+      prompt: user,
+      maxOutputTokens: MAX_TOKENS,
       temperature: TEMPERATURE,
     });
 
@@ -24,34 +38,16 @@ export async function runEvaluation(input: EvaluationInput): Promise<EvaluationR
     return {
       parsed,
       rawResponse,
-      tokensUsed,
-      modelUsed: provider.modelId,
+      tokensUsed: usage.totalTokens ?? null,
+      modelUsed: DEFAULT_MODEL_ID,
       promptVersion: PROMPT_VERSION,
     };
   } catch (err) {
-    const hasGeminiKey =
-      process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-
-    if (!(provider instanceof GeminiProvider) && hasGeminiKey) {
-      provider = new GeminiProvider();
-      const { text: rawResponse, tokensUsed } = await provider.complete({
-        system,
-        user,
-        maxTokens: MAX_TOKENS,
-        temperature: TEMPERATURE,
-      });
-
-      const parsed = parseEvaluationResponse(rawResponse);
-
-      return {
-        parsed,
-        rawResponse,
-        tokensUsed,
-        modelUsed: `${provider.modelId} (fallback)`,
-        promptVersion: PROMPT_VERSION,
-      };
+    if (err instanceof AIProviderError) {
+      throw err;
     }
-
-    throw err;
+    const message =
+      err instanceof Error ? err.message : "Vercel AI Gateway request failed";
+    throw new AIProviderError(message, "vercel-ai-gateway", getStatusCode(err));
   }
 }
