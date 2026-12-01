@@ -45,6 +45,8 @@ export function useAuthFlow() {
       ? "Invalid credentials. Please verify your details."
       : initialError === "OAuthAccountNotLinked"
       ? "Email already linked to another authentication provider."
+      : initialError
+      ? "Sign-in failed. Please try again."
       : null
   );
   const [success, setSuccess] = useState<string | null>(null);
