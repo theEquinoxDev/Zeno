@@ -27,11 +27,6 @@ export const otpRequestSchema = z.object({
   email: authEmailSchema,
 });
 
-export const otpVerifySchema = z.object({
-  email: authEmailSchema,
-  code: authCodeSchema,
-});
-
 export const forgotPasswordSchema = z.object({
   email: authEmailSchema,
 });
@@ -41,9 +36,3 @@ export const resetPasswordSchema = z.object({
   code: authCodeSchema,
   newPassword: authPasswordSchema,
 });
-
-export type RegisterPayload = z.infer<typeof registerSchema>;
-export type OtpRequestPayload = z.infer<typeof otpRequestSchema>;
-export type OtpVerifyPayload = z.infer<typeof otpVerifySchema>;
-export type ForgotPasswordPayload = z.infer<typeof forgotPasswordSchema>;
-export type ResetPasswordPayload = z.infer<typeof resetPasswordSchema>;

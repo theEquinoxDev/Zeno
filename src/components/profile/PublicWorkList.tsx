@@ -3,7 +3,7 @@ import { Lock, Unlock, ExternalLink } from "lucide-react";
 import { LevelBadge } from "@/components/profile/LevelBadge";
 import { scoreColor, formatShortDate } from "@/lib/ui-utils";
 
-export type PublicWorkItem = {
+type PublicWorkItem = {
   id: string;
   createdAt: Date;
   attemptNumber: number;

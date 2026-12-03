@@ -1,13 +1,15 @@
-export type PipelineStage = {
-  n: string;
+export type ReviewStep = {
+  id: string;
   label: string;
-  sublabel: string;
-  statusText: string;
+  detail: string;
 };
 
 export type PipelineProps = {
   submissionId: string;
   issueTitle: string;
   companyName: string;
-  filesChangedCount: number;
+  filesChanged: string[];
+  linesAdded: number;
+  linesRemoved: number;
+  attemptNumber: number;
 };

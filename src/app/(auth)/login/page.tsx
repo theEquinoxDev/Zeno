@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
 import { ArrowLeft } from "lucide-react";
+import { authOptions } from "@/lib/auth";
 import { Logo } from "@/components/layout/Logo";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { AuthBackground } from "@/components/auth/AuthBackground";
@@ -10,7 +13,12 @@ export const metadata: Metadata = {
   description: "Sign in to Zeno to simulate real codebase work and track your progress.",
 };
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const session = await getServerSession(authOptions);
+  if (session?.user?.id) {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="h-screen max-h-screen overflow-hidden flex flex-col justify-between relative bg-background text-foreground selection:bg-primary selection:text-background">
       <AuthBackground />

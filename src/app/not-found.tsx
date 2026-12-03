@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { NotFoundAction } from "@/components/layout/NotFoundAction";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -38,12 +38,7 @@ export default function NotFound() {
           </div>
 
           <div className="px-6 pb-6">
-            <Link
-              href="/"
-              className="group w-full flex items-center justify-center gap-2 px-6 py-3 border border-foreground/15 bg-transparent hover:bg-foreground/[0.04] transition-colors font-mono text-[10px] uppercase tracking-[0.18em] text-primary"
-            >
-              Return home
-            </Link>
+            <NotFoundAction />
           </div>
         </div>
       </div>

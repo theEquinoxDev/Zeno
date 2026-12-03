@@ -211,7 +211,7 @@ export async function POST(req: Request) {
 
   const { parsed } = evaluationResult;
   const now = new Date();
-  const isFirstCompletion = assignment.status === "SUBMITTED";
+  const isFirstCompletion = assignment.completedAt === null;
 
   const newCompletedCount = isFirstCompletion ? user.completedIssues + 1 : user.completedIssues;
   const newAverage = isFirstCompletion

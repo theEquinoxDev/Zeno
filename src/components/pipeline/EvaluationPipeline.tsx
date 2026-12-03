@@ -1,75 +1,89 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { PipelineTrack } from "./PipelineTrack";
-import { PipelineStatusTicker } from "./PipelineStatusTicker";
-import { useEvaluation } from "@/hooks/useEvaluation";
-import type { PipelineProps, PipelineStage } from "./types";
+import { PatchSummaryCard } from "./PatchSummaryCard";
+import { EvaluationError } from "./EvaluationError";
+import type { PipelineProps, ReviewStep } from "./types";
 
-const STAGES: PipelineStage[] = [
+const REVIEW_STEPS: ReviewStep[] = [
   {
-    n: "01",
-    label: "Patch Structure",
-    sublabel: "Parsing diff & ASTs",
-    statusText: "Analyzing unified diff and mapping modified lines…",
+    id: "01",
+    label: "Reading your diff",
+    detail: "Looking through the modified files and surrounding code",
   },
   {
-    n: "02",
-    label: "Edge Verification",
-    sublabel: "Checking constraints",
-    statusText: "Testing boundary conditions against repository specs…",
+    id: "02",
+    label: "Checking edge cases",
+    detail: "Comparing your fix against the root cause and side effects",
   },
   {
-    n: "03",
-    label: "Architecture Audit",
-    sublabel: "Evaluating patterns",
-    statusText: "Inspecting code conventions and regression surface…",
-  },
-  {
-    n: "04",
-    label: "Staff Review",
-    sublabel: "Synthesizing verdict",
-    statusText: "Compiling senior review critique and interview score…",
+    id: "03",
+    label: "Writing PR notes",
+    detail: "Putting together review comments and score breakdown",
   },
 ];
+
+function formatElapsed(seconds: number): string {
+  const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const secs = String(seconds % 60).padStart(2, "0");
+  return `${mins}:${secs}`;
+}
 
 export function EvaluationPipeline({
   submissionId,
   issueTitle,
   companyName,
-  filesChangedCount,
+  filesChanged,
+  linesAdded,
+  linesRemoved,
+  attemptNumber,
 }: PipelineProps) {
   const router = useRouter();
-  const [currentStageIndex, setCurrentStageIndex] = useState(0);
+  const [stepIndex, setStepIndex] = useState(0);
   const [seconds, setSeconds] = useState(0);
-  const [triggerError, setTriggerError] = useState<string | null>(null);
-  const [pollId, setPollId] = useState<string | null>(null);
-  const hasTriggered = useRef(false);
-
-  const { evaluation, error: pollError } = useEvaluation(pollId);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
-    const stageTimer = setInterval(() => {
-      setCurrentStageIndex((prev) => (prev < STAGES.length - 1 ? prev + 1 : prev));
-    }, 2400);
-    return () => clearInterval(stageTimer);
-  }, []);
+    const stepTimer = setInterval(() => {
+      setStepIndex((prev) =>
+        prev < REVIEW_STEPS.length - 1 ? prev + 1 : prev,
+      );
+    }, 3200);
+    return () => clearInterval(stepTimer);
+  }, [attempt]);
 
   useEffect(() => {
-    if (hasTriggered.current) return;
-    hasTriggered.current = true;
-
     let isMounted = true;
+    let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    let pollAttempts = 0;
 
-    async function triggerEvaluation() {
+    function scheduleRefreshPoll() {
+      if (!isMounted || pollAttempts >= 20) {
+        if (isMounted) {
+          setError("Review is taking longer than expected. Try refreshing.");
+        }
+        return;
+      }
+      pollAttempts += 1;
+      pollTimer = setTimeout(() => {
+        if (isMounted) {
+          router.refresh();
+          scheduleRefreshPoll();
+        }
+      }, 3000);
+    }
+
+    async function run() {
       try {
         const res = await fetch("/api/evaluation", {
           method: "POST",
@@ -80,109 +94,98 @@ export function EvaluationPipeline({
         if (!isMounted) return;
 
         if (res.status === 409) {
-          setTimeout(() => {
-            if (isMounted) router.replace(`/submissions/${submissionId}/review`);
-          }, 2500);
+          scheduleRefreshPoll();
           return;
         }
 
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
-          setTriggerError(data.error || "Evaluation failed. Please try again.");
+          setError(data.error || "Something went wrong while reviewing your patch.");
           return;
         }
 
-        setCurrentStageIndex(STAGES.length);
+        setStepIndex(REVIEW_STEPS.length);
         setTimeout(() => {
           if (isMounted) router.replace(`/submissions/${submissionId}/review`);
-        }, 800);
+        }, 500);
       } catch {
         if (isMounted) {
-          setPollId(submissionId);
+          scheduleRefreshPoll();
         }
       }
     }
 
-    triggerEvaluation();
+    run();
+
     return () => {
       isMounted = false;
+      if (pollTimer) clearTimeout(pollTimer);
     };
-  }, [submissionId, router]);
+  }, [submissionId, router, attempt]);
 
-  useEffect(() => {
-    if (evaluation) {
-      setCurrentStageIndex(STAGES.length);
-      const timer = setTimeout(() => {
-        router.replace(`/submissions/${submissionId}/review`);
-      }, 800);
-      return () => clearTimeout(timer);
-    }
-  }, [evaluation, submissionId, router]);
-
-  const error = triggerError || pollError;
+  function handleRetry() {
+    setError(null);
+    setStepIndex(0);
+    setSeconds(0);
+    setAttempt((n) => n + 1);
+  }
 
   if (error) {
     return (
-      <div className="w-full max-w-md space-y-5">
-        <div className="border border-rose-500/15 bg-rose-500/[0.04] p-6 space-y-4">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-rose-500 font-semibold">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-            Pipeline interrupted
-          </div>
-          <p className="text-sm text-foreground/70 leading-relaxed font-sans">
-            {error}
-          </p>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={() => {
-                setTriggerError(null);
-                setPollId(null);
-                setCurrentStageIndex(0);
-                setSeconds(0);
-                hasTriggered.current = false;
-                router.refresh();
-              }}
-              className="px-4 py-2 bg-foreground text-background font-mono text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-foreground/90 transition-colors cursor-pointer"
-            >
-              Retry
-            </button>
-            <Link
-              href={`/submissions/${submissionId}`}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/50 hover:text-foreground transition-colors"
-            >
-              <ArrowLeft className="w-3 h-3" />
-              Back
-            </Link>
-          </div>
-        </div>
-      </div>
+      <EvaluationError
+        submissionId={submissionId}
+        message={error}
+        onRetry={handleRetry}
+      />
     );
   }
 
-  const activeStage = STAGES[Math.min(currentStageIndex, STAGES.length - 1)];
-
   return (
-    <div className="w-full max-w-lg space-y-5">
-      <div className="space-y-1.5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40">
-          {companyName}
-        </p>
-        <h1 className="text-lg font-semibold tracking-tight text-foreground leading-snug">
+    <div className="w-full max-w-lg space-y-6">
+      <header className="space-y-2 border-b border-foreground/10 pb-5">
+        <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/50">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="truncate text-foreground/70">{companyName}</span>
+            <span className="text-foreground/20 select-none">/</span>
+            <span className="text-primary/80 shrink-0">
+              Attempt {attemptNumber} of 3
+            </span>
+          </div>
+          <span className="tabular-nums text-foreground/60 shrink-0">
+            {formatElapsed(seconds)}
+          </span>
+        </div>
+
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground leading-snug">
           {issueTitle}
         </h1>
+
+        <p className="text-xs text-foreground/55 font-sans">
+          Reviewing your pull request. You&apos;ll be redirected as soon as the notes are ready.
+        </p>
+      </header>
+
+      <PatchSummaryCard
+        filesChanged={filesChanged}
+        linesAdded={linesAdded}
+        linesRemoved={linesRemoved}
+      />
+
+      <PipelineTrack steps={REVIEW_STEPS} currentStepIndex={stepIndex} />
+
+      <div className="flex items-center justify-between pt-1">
+        <Link
+          href={`/submissions/${submissionId}`}
+          className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-foreground/45 hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="w-3 h-3" />
+          View submitted diff
+        </Link>
+
+        <span className="font-mono text-[10.5px] text-foreground/40">
+          Usually takes 5–15s
+        </span>
       </div>
-
-      <PipelineTrack
-        stages={STAGES}
-        currentStageIndex={currentStageIndex}
-      />
-
-      <PipelineStatusTicker
-        statusText={activeStage.statusText}
-        seconds={seconds}
-        filesChangedCount={filesChangedCount}
-      />
     </div>
   );
 }

@@ -39,8 +39,6 @@ export const DISCIPLINES: DisciplineMeta[] = [
   },
 ];
 
-export const ACTIVE_DISCIPLINES = DISCIPLINES.filter((d) => d.isActive);
-
 export function getDisciplineByKey(key: string): DisciplineMeta | undefined {
   return DISCIPLINES.find((d) => d.key === key);
 }

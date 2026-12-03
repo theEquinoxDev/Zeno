@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
-export type ButtonSurface = "light" | "dark";
-export type ButtonSize = "sm" | "md" | "lg";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+type ButtonSurface = "light" | "dark";
+type ButtonSize = "sm" | "md" | "lg";
 
 export interface CtaButtonProps {
   href?: string;

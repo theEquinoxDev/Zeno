@@ -8,5 +8,3 @@ export const feedbackNoteSchema = z.object({
     .max(800, "Keep it under 800 characters."),
   handle: z.string().trim().max(80).optional(),
 });
-
-export type FeedbackNotePayload = z.infer<typeof feedbackNoteSchema>;

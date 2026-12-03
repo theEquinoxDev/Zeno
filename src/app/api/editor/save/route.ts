@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { normalizePatchMap } from "@/lib/editor/file-map";
+import { isEditableAssignmentStatus } from "@/lib/issues/validate";
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
@@ -27,8 +28,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  if (assignment.status !== "IN_PROGRESS") {
-    return NextResponse.json({ error: "Assignment is not in progress" }, { status: 409 });
+  if (!isEditableAssignmentStatus(assignment.status)) {
+    return NextResponse.json({ error: "Assignment is not active" }, { status: 409 });
   }
 
   await prisma.assignment.update({
