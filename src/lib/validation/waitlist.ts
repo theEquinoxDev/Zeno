@@ -11,5 +11,3 @@ export const joinWaitlistSchema = z.object({
   email: waitlistEmailSchema,
   referrer: z.string().trim().min(1).max(80).optional(),
 });
-
-export type JoinWaitlistPayload = z.infer<typeof joinWaitlistSchema>;
