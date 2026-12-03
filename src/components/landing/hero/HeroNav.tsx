@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { Logo } from "@/components/layout/Logo";
 import { CtaButton } from "@/components/ui/CtaButton";
 
@@ -17,6 +18,8 @@ const navLinks = [
 ];
 
 export function HeroNav({ totalPeople }: HeroNavProps) {
+  const { status } = useSession();
+  const isAuthenticated = status === "authenticated";
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const formattedCount = new Intl.NumberFormat("en-US").format(totalPeople);
@@ -93,8 +96,8 @@ export function HeroNav({ totalPeople }: HeroNavProps) {
 
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <CtaButton
-              href="/login"
-              label="Sign in"
+              href={isAuthenticated ? "/dashboard" : "/login"}
+              label={isAuthenticated ? "Dashboard" : "Sign in"}
               variant="primary"
               size="sm"
               showArrow={false}
