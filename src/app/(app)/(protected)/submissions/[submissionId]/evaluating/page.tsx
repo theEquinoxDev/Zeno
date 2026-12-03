@@ -46,12 +46,15 @@ export default async function SubmissionEvaluatingPage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-background text-foreground selection:bg-primary selection:text-background">
+    <main className="min-h-screen flex items-center justify-center px-6 py-12 bg-background text-foreground selection:bg-primary selection:text-background">
       <EvaluationPipeline
         submissionId={submission.id}
         issueTitle={submission.assignment.issue.title}
         companyName={submission.assignment.issue.repo.companyName}
-        filesChangedCount={submission.filesChanged.length}
+        filesChanged={submission.filesChanged}
+        linesAdded={submission.linesAdded}
+        linesRemoved={submission.linesRemoved}
+        attemptNumber={submission.attemptNumber}
       />
     </main>
   );
