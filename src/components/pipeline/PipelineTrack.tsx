@@ -1,20 +1,20 @@
 import { PipelineStageNode } from "./PipelineStageNode";
-import type { PipelineStage } from "./types";
+import type { ReviewStep } from "./types";
 
 type Props = {
-  stages: PipelineStage[];
-  currentStageIndex: number;
+  steps: ReviewStep[];
+  currentStepIndex: number;
 };
 
-export function PipelineTrack({ stages, currentStageIndex }: Props) {
+export function PipelineTrack({ steps, currentStepIndex }: Props) {
   return (
-    <div className="border border-foreground/8 divide-y divide-foreground/6 overflow-hidden">
-      {stages.map((stage, idx) => (
+    <div className="border border-foreground/10 divide-y divide-foreground/[0.08]">
+      {steps.map((step, idx) => (
         <PipelineStageNode
-          key={stage.n}
-          stage={stage}
-          isDone={currentStageIndex > idx}
-          isCurrent={currentStageIndex === idx}
+          key={step.id}
+          step={step}
+          isDone={currentStepIndex > idx}
+          isCurrent={currentStepIndex === idx}
         />
       ))}
     </div>
