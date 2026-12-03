@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useEditorStore } from "@/stores/editorStore";
 import { createAutosaver } from "@/lib/editor/autosave";
 
@@ -13,6 +13,11 @@ export function useAutosave(assignmentId: string) {
   const isFirstRender = useRef(true);
 
   useEffect(() => {
+    autosaverRef.current = createAutosaver(assignmentId, setSaveStatus);
+    return () => autosaverRef.current.cancel();
+  }, [assignmentId, setSaveStatus]);
+
+  useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
@@ -20,8 +25,9 @@ export function useAutosave(assignmentId: string) {
     autosaverRef.current.schedule(baseFiles, userFiles);
   }, [userFiles, baseFiles]);
 
-  useEffect(() => {
-    const autosaver = autosaverRef.current;
-    return () => autosaver.cancel();
+  const cancel = useCallback(() => {
+    autosaverRef.current.cancel();
   }, []);
+
+  return { cancel };
 }
