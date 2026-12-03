@@ -1,5 +1,6 @@
 const MAX_ATTEMPTS = 3;
 const MAX_SKIPS_PER_WEEK = 2;
+const EDITABLE_STATUSES = new Set(["IN_PROGRESS", "SUBMITTED", "COMPLETED"]);
 
 type AssignmentLike = {
   status: string;
@@ -15,7 +16,11 @@ type SkippableUser = {
   skipResetAt: Date;
 };
 
-export function isExpired(assignment: AssignmentLike, now = new Date()): boolean {
+export function isEditableAssignmentStatus(status: string): boolean {
+  return EDITABLE_STATUSES.has(status);
+}
+
+function isExpired(assignment: AssignmentLike, now = new Date()): boolean {
   return now > assignment.expiresAt;
 }
 
@@ -23,8 +28,8 @@ export function canSubmit(
   assignment: AssignmentLike & SubmissionCountable,
   now = new Date(),
 ): { allowed: boolean; reason?: string } {
-  if (assignment.status !== "IN_PROGRESS") {
-    return { allowed: false, reason: "Assignment is not in progress." };
+  if (!isEditableAssignmentStatus(assignment.status)) {
+    return { allowed: false, reason: "Assignment is not active." };
   }
 
   if (isExpired(assignment, now)) {
