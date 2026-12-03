@@ -9,6 +9,7 @@ export function useLocalBackup(assignmentId: string) {
   const userFiles = useEditorStore((s) => s.userFiles);
 
   useEffect(() => {
+    if (Object.keys(userFiles).length === 0) return;
     try {
       localStorage.setItem(key(assignmentId), JSON.stringify(userFiles));
     } catch {}
