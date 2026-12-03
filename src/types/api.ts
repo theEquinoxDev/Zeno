@@ -5,19 +5,12 @@ export type ApiError = {
   error: string;
 };
 
-export type ApiOk = {
-  ok: true;
-};
-
 export type SubmitRequest = {
   assignmentId: string;
+  patches?: Record<string, string>;
 };
 
 export type SubmitResponse = {
-  submissionId: string;
-};
-
-export type EvaluateRequest = {
   submissionId: string;
 };
 
@@ -29,16 +22,6 @@ export type EvaluateResponse = {
   newLevel?: UserLevel;
 };
 
-export type SaveEditorRequest = {
-  assignmentId: string;
-  patches: Record<string, string>;
-};
-
-export type SaveEditorResponse = {
-  ok: true;
-  savedAt: string;
-};
-
 export type RateEvaluationRequest = {
   evaluationId: string;
   isPositive: boolean;
@@ -46,14 +29,5 @@ export type RateEvaluationRequest = {
 };
 
 export type RateEvaluationResponse = {
-  ok: true;
-};
-
-export type FeedbackNoteRequest = {
-  message: string;
-  handle?: string;
-};
-
-export type FeedbackNoteResponse = {
   ok: true;
 };
