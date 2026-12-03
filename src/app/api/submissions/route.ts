@@ -15,7 +15,7 @@ import { getPlanLimits } from "@/lib/billing/plan";
 import { canSubmit } from "@/lib/issues/validate";
 import { expireIfStale } from "@/lib/issues/expire";
 import type { SubmitRequest, SubmitResponse, ApiError } from "@/types/api";
-import type { AssignmentStatus } from "@/types/db";
+import type { AssignmentStatus } from "@/generated/prisma/enums";
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
@@ -23,10 +23,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unauthorized" } satisfies ApiError, { status: 401 });
   }
 
-  const { assignmentId } = (await req.json()) as SubmitRequest;
+  const body = (await req.json()) as SubmitRequest;
+  const { assignmentId } = body;
   if (!assignmentId) {
     return NextResponse.json({ error: "Invalid payload" } satisfies ApiError, { status: 400 });
   }
+  const incomingPatches = body.patches ? normalizePatchMap(body.patches) : null;
 
   const assignment = await prisma.assignment.findUnique({
     where: { id: assignmentId },
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Issue files are invalid" }, { status: 500 });
   }
 
-  const savedPatches = normalizePatchMap(assignment.savedState);
+  const savedPatches = incomingPatches ?? normalizePatchMap(assignment.savedState);
   const currentFiles = savedPatches ? applyPatches(baseFiles, savedPatches) : baseFiles;
   const unifiedDiff = computeUnifiedDiff(baseFiles, currentFiles);
 
@@ -121,6 +123,8 @@ export async function POST(req: Request) {
       data: {
         status: "SUBMITTED",
         submittedAt: now,
+        lastActivityAt: now,
+        ...(incomingPatches ? { savedState: incomingPatches, lastSavedAt: now } : {}),
         solutionUnlocksAt,
       },
     }),
